@@ -1,4 +1,5 @@
 export const homeworkCovers: Record<string, string> = {
+  "61": "/images/lesson60/hobby-b.png",
   "60-study": "/images/lesson60/hobby-a.png",
   "60": "/images/lesson60/hobby-a.png",
   "59": "/images/lesson59/family-wide.png",
@@ -52,6 +53,31 @@ export function homeworkHref(
 }
 
 export const homeworkByLesson = [
+  {
+    id: "61",
+    title: "Gym",
+    href: "/hw-61",
+    tasks: [
+  {
+        type: "text",
+        text: "Self-study video: English vocabulary at the gym + flashcards",
+      },
+      { type: "text", text: "Flashcards: learn 10+ gym words" },
+      {
+        type: "text",
+        text: "Present Simple gaps: + / − / ? and he/she/it (with Check)",
+      },
+      { type: "text", text: "Translate gym sentences UA → EN (with Check)" },
+      {
+        type: "text",
+        text: "Write 5 sentences: I go… / I like… / I can… / She goes… / I don’t…",
+      },
+      {
+        type: "text",
+        text: "End video: gym actions (push-ups, squats, plank…) + flashcards",
+      },
+    ],
+  },
   {
     id: "60-study",
     title: "Hobbies · самостійно",

@@ -445,6 +445,27 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson60;
     },
   },
+  {
+    id: "61",
+    number: 61,
+    title: "Gym",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 61,
+    status: "published",
+    estimatedMinutes: 55,
+    hasHomework: true,
+    topic: "gym · Present Simple · can/can't · imperatives",
+    description:
+      "Спортзал: слова, Present Simple (+/−/? + he/she/it), діалог з тренером і рольова гра.",
+    route: "/lessons/61",
+    legacyRoute: "/lesson-61",
+    homeworkPath: "/hw-61",
+    load: async () => {
+      const mod = await import("./lessons/lesson-61/lesson");
+      return mod.lesson61;
+    },
+  },
 ];
 
 export function getRegistryEntry(

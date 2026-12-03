@@ -45,9 +45,9 @@ export default function RoadmapPage() {
             />
           </h1>
           <p className="page-subtitle">
-            A simple learning hub. Current self-study focus: Hobbies — like /
-            enjoy / love / hate + -ing. Open the self-study homework when there
-            is no live lesson.
+            A simple learning hub. Live lessons now go through Gym (Lesson 61):
+            Present Simple, can/can’t, and gym vocabulary with interactive
+            practice.
           </p>
         </div>
         <FaceButton />
