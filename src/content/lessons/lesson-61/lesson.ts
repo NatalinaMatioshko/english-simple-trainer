@@ -3,6 +3,10 @@ import {
   gymDialogueLines,
   gymEnToUa,
   gymGapDoGoAtOn,
+  gymPosterLabelGaps,
+  gymPosterNumberGaps,
+  gymPosterSentences,
+  gymPosterSpeakPrompts,
   gymPresentSimpleGaps,
   gymRoleplayAdminPrompts,
   gymRoleplayStudentPrompts,
@@ -11,8 +15,12 @@ import {
   gymVocabSpeakPrompts,
   gymWarmUpPrompts,
   gymWordOrder,
+  petroMorningPressTranscript,
+  VIDEO61,
 } from "./activities";
 import { lesson61Homework } from "./homework";
+
+const PAGE = "/images/lesson61";
 import {
   gymNounAdjFlashcards,
   gymVerbFlashcards,
@@ -45,12 +53,19 @@ export const lesson61: Lesson = {
   ],
   homework: lesson61Homework,
   flow: [
+    { href: "#l61-song", label: "Song" },
+    { href: "#l61-song-transcript", label: "Lyrics" },
     { href: "#l61-intro", label: "Goal" },
     { href: "#l61-video-open", label: "0 Video" },
     { href: "#l61-video-words", label: "0b Words" },
     { href: "#l61-warmup", label: "1 Warm-up" },
     { href: "#l61-cards", label: "2a Cards" },
     { href: "#l61-verbs", label: "2b Verbs" },
+    { href: "#l61-posters", label: "2c Posters" },
+    { href: "#l61-poster-a", label: "2d Poster A" },
+    { href: "#l61-poster-b", label: "2e Poster B" },
+    { href: "#l61-poster-sentences", label: "2f Sentences" },
+    { href: "#l61-poster-speak", label: "2g Speak" },
     { href: "#l61-grammar", label: "3 Grammar" },
     { href: "#l61-ps", label: "3b Present S." },
     { href: "#l61-dialogue", label: "4 Dialogue" },
@@ -83,6 +98,11 @@ export const lesson61: Lesson = {
           "Activate go running / go swimming",
         ],
         blocks: [
+          {
+            time: "3′",
+            title: "Song · Petro's Morning Press",
+            do: ["Play the song", "Read the full lyrics", "Repeat the chorus"],
+          },
           {
             time: "5′",
             title: "Opening short + new words",
@@ -127,6 +147,34 @@ export const lesson61: Lesson = {
           "Write 5 sentences: I go… / I like… / I can…",
         ],
       },
+    },
+    {
+      type: "custom",
+      id: "l61-song",
+      kicker: "Start · Song",
+      title: "Petro's Morning Press",
+      description:
+        "Послухай пісню на початку уроку. Потім прочитай текст нижче і повтори приспів з учителем.",
+      componentKey: "native-video",
+      props: {
+        videos: [
+          {
+            id: "morning-press",
+            src: VIDEO61("petros-morning-press.mp4"),
+            title: "Petro's Morning Press",
+            caption: "Gym song · run, bench press, get strong",
+          },
+        ],
+      },
+    },
+    {
+      type: "text",
+      id: "l61-song-transcript",
+      kicker: "Transcript",
+      title: "Full lyrics",
+      description: "Повний текст у тому порядку, як його співають.",
+      body: "Chorus: Run, lift, get strong. Feel healthy all day long. Petro is so strong.",
+      bullets: [...petroMorningPressTranscript],
     },
     {
       type: "text",
@@ -221,6 +269,114 @@ export const lesson61: Lesson = {
           speak: card.back,
         })),
       },
+    },
+    {
+      type: "custom",
+      id: "l61-posters",
+      kicker: "2c · Pictures",
+      title: "At the gym",
+      description:
+        "Подивись на постери. Натисни картинку, щоб збільшити. Потім зроби вправи нижче.",
+      componentKey: "photo-gallery",
+      props: {
+        fit: "contain",
+        wideGrid: true,
+        images: [
+          {
+            id: "poster-a",
+            src: `${PAGE}/at-the-gym-labels.jpg`,
+            alt: "Cartoon gym with labels: treadmill, trainer, locker, exercise bike, dumbbells, yoga mat, water bottle, skipping rope, gym bag",
+            caption: "Poster A · labelled",
+            note: "The “?” item is a barbell.",
+            fit: "contain",
+            wide: true,
+          },
+          {
+            id: "poster-b",
+            src: `${PAGE}/at-the-gym-numbered.jpg`,
+            alt: "Numbered gym poster, items 1 to 20",
+            caption: "Poster B · numbers 1–20",
+            note: "Use the word list under the picture.",
+            fit: "contain",
+            wide: true,
+          },
+        ],
+      },
+    },
+    {
+      type: "fillBlank",
+      id: "l61-poster-a",
+      kicker: "2d · Poster A",
+      title: "Complete the sentences",
+      description: "Дивись на підписаний постер і обери слово.",
+      chips: [
+        "treadmill",
+        "trainer",
+        "locker",
+        "bike",
+        "dumbbells",
+        "mat",
+        "bottle",
+        "rope",
+        "bag",
+        "bar",
+        "barbell",
+      ],
+      items: gymPosterLabelGaps.map((item) => ({
+        id: item.id,
+        before: item.before,
+        after: item.after,
+        correctAnswers: [...item.answers],
+        options: [...item.options],
+        choiceMode: "select" as const,
+      })),
+    },
+    {
+      type: "fillBlank",
+      id: "l61-poster-b",
+      kicker: "2e · Poster B",
+      title: "Write the word for the number",
+      description:
+        "Подивись на номер на постері й допиши слово. Потім Check.",
+      items: gymPosterNumberGaps.map((item) => ({
+        id: item.id,
+        before: item.before,
+        after: item.after,
+        correctAnswers: [...item.answers],
+      })),
+    },
+    {
+      type: "fillBlank",
+      id: "l61-poster-sentences",
+      kicker: "2f · Sentences",
+      title: "Write a sentence about the picture",
+      description:
+        "Напиши речення англійською. Якщо важко — натисни «приклад».",
+      items: gymPosterSentences.map((item) => ({
+        id: item.id,
+        before: item.ua,
+        after: "",
+        correctAnswers: [...item.answers],
+        example: item.example,
+        wide: true,
+      })),
+    },
+    {
+      type: "speakingPrompt",
+      id: "l61-poster-speak",
+      kicker: "2g · Speak",
+      title: "Talk about the posters",
+      description:
+        "Подивись на картинки і скажи речення вчителю. One student + teacher.",
+      prompts: [...gymPosterSpeakPrompts],
+      models: [
+        "He runs on the treadmill.",
+        "The trainer stands next to the treadmill.",
+        "Number 15 is a treadmill.",
+        "Number 20 is a gym bag.",
+        "I use dumbbells. I don’t use a punch bag.",
+      ],
+      hideModels: true,
     },
     {
       type: "text",
