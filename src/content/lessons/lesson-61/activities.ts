@@ -8,10 +8,10 @@ export const VIDEO61 = (file: string) =>
 
 /**
  * Full lyric transcript of Petro's Morning Press.
- * Taken from the video's subtitle track, in the order the lines are sung
- * (repeats kept).
+ * English stays visible; Ukrainian opens only when the line is clicked.
+ * Repeats are kept in sung order.
  */
-export const petroMorningPressTranscript = [
+const petroMorningPressLines = [
   "Welcome Petro to the gym",
   "Now we go and begin",
   "We must run every day",
@@ -68,6 +68,52 @@ export const petroMorningPressTranscript = [
   "That is the way",
   "Yeah, that's the end of our workout today. You did amazing, Petro. Stay strong. Peace out.",
 ] as const;
+
+const petroMorningPressUa: Record<
+  (typeof petroMorningPressLines)[number],
+  string
+> = {
+  "Welcome Petro to the gym": "Ласкаво просимо, Петро, до спортзалу",
+  "Now we go and begin": "Зараз починаємо",
+  "We must run every day": "Треба бігати щодня",
+  "To keep the fat away": "Щоб не набирати зайве",
+  "On the bench we press": "На лаві робимо жим",
+  "To build up the chest": "Щоб накачати груди",
+  "Lifting iron in the zone": "Піднімаємо залізо в ритмі",
+  "Stronger in the bone": "Міцніші до самих кісток",
+  "Run, lift, get strong": "Біжи, піднімай, ставай сильним",
+  "Feel healthy all day long": "Почувайся здоровим цілий день",
+  "Petro is so strong": "Петро такий сильний",
+  "Daily routine at the gym": "Щоденна рутина в спортзалі",
+  "Getting fit, getting slim": "Стаємо у формі і стрункішими",
+  "Muscles grow every week": "М’язи ростуть щотижня",
+  "Reach the goal we seek": "Досягаємо мети",
+  "Bench press once again": "Знову жим лежачи",
+  "Power through the pain": "Сила крізь біль",
+  "Health is wealth, you know": "Здоров’я — це багатство, знаєш",
+  "Watch your power grow": "Дивись, як росте твоя сила",
+  "Final push now, my friend": "Останній ривок, друже",
+  "To the very end": "До самого кінця",
+  "Lifting heavy, lifting right": "Піднімай важко і правильно",
+  "Stronger in the light": "Сильніший на світлі",
+  "Feel the power in your hands": "Відчуй силу в руках",
+  "Follow my commands": "Слухай мої команди",
+  "Petro is getting fit": "Петро стає у формі",
+  "And this is it": "І це все",
+  "Good job, Petro": "Молодець, Петро",
+  "You are so strong": "Ти такий сильний",
+  "Keep lifting every day": "Продовжуй піднімати щодня",
+  "That is the way": "Ось так і треба",
+  "Yeah, that's the end of our workout today. You did amazing, Petro. Stay strong. Peace out.":
+    "Так, на сьогодні тренування закінчено. Ти молодець, Петро. Будь сильним. Бувай.",
+};
+
+export const petroMorningPressTranscript = petroMorningPressLines.map(
+  (en) => ({
+    en,
+    ua: petroMorningPressUa[en],
+  }),
+);
 
 /** 1 · Warm-up questions (activate go running / go swimming). */
 export const gymWarmUpPrompts = [
