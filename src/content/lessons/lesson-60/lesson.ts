@@ -43,10 +43,11 @@ export const lesson60: Lesson = {
   route: "/lessons/60",
   legacyRoute: "/lesson-60",
   prevLessonPath: "/lessons/59",
-  nextLessonPath: "/lessons",
+  nextLessonPath: "/lessons/61",
   navLinks: [
     { label: "← Back to lessons", path: "/lessons" },
     { label: "← Lesson 59", path: "/lessons/59", ghost: true },
+    { label: "Lesson 61 →", path: "/lessons/61", ghost: true },
     { label: "HW60 →", path: "/hw-60", ghost: true },
   ],
   homework: lesson60Homework,
@@ -397,10 +398,11 @@ export const lesson60: Lesson = {
       body: "Ти говорив про хобі з like / enjoy / love / hate + -ing і про watch, listen, play, read, do, use.",
       bullets: [
         "Домашнє: HW60 — флешкарти, дієслова хобі, like + -ing і UA→EN.",
-        "Далі: study habits з why / because (урок 61).",
+        "Далі: Gym — спортзал і тренування (урок 61).",
       ],
       links: [
         { href: "/hw-60", label: "HW60 →" },
+        { href: "/lessons/61", label: "Lesson 61 →" },
         { href: "/lessons", label: "All lessons →" },
       ],
     },

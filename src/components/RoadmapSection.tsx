@@ -89,7 +89,7 @@ const nextLessonsSummary: StageSummary[] = [
     range: "Lessons 60–65",
     title: "Hobbies, plans, invitations",
     summary:
-      "Hobbies with like + -ing, study habits with because, suggestions, goals with would like, then going to plans, seasons, and invitations.",
+      "Hobbies with like + -ing, gym and exercise, suggestions, goals with would like, then going to plans, seasons, and invitations.",
   },
 ];
 
@@ -845,19 +845,20 @@ const roadmapLessons: Lesson[] = [
     listening: "Weak -ing · hobby chats",
     review: "Family photos (L59); everyday activities",
     category: "general",
-    status: "current",
+    status: "completed",
     route: "/lessons/60",
   },
   {
     id: 61,
-    title: "Study habits",
-    grammar: "why / because",
-    vocabulary: "learning a language · study phrases",
-    speaking: "Ask and answer about study habits",
-    listening: "because in short answers · study talks",
-    review: "Hobbies (L60)",
+    title: "Gym",
+    grammar: "Present Simple +/−/? · can/can't · imperatives",
+    vocabulary: "gym · treadmill · weights · towel · membership · fit",
+    speaking: "Trainer dialogue · gym membership role-play",
+    listening: "Read-aloud dialogue (trainer / student)",
+    review: "Hobbies (L60); go running / go swimming",
     category: "general",
-    status: "next",
+    status: "current",
+    route: "/lessons/61",
   },
   {
     id: 62,
@@ -866,7 +867,7 @@ const roadmapLessons: Lesson[] = [
     vocabulary: "free-time suggestions",
     speaking: "Make and respond to suggestions with your teacher",
     listening: "Suggestion dialogues",
-    review: "Study habits (L61)",
+    review: "Gym (L61)",
     category: "general",
     status: "next",
   },
@@ -1155,10 +1156,9 @@ export default function RoadmapSection() {
               <p className="roadmap-mini-label">Full timeline</p>
               <h3>Lessons 1–64</h3>
               <p>
-                Interactive lessons are live through Hobbies (Lesson 60):
-                like/enjoy/love/hate + -ing. When there is no live class, use
-                the self-study homework (Hobbies · самостійно). Lessons 61–65
-                are the planned path ahead.
+                Interactive lessons are live through Gym (Lesson 61): Present
+                Simple, can/can’t, and gym vocabulary. Lesson 60 covers hobbies
+                with like + -ing. Lessons 62–65 are planned next.
               </p>
             </div>
 
