@@ -160,6 +160,10 @@ export const customSectionLoaders: Record<
     import("./customs/LikeIngGrammarBoxSection").then((m) => ({
       default: m.LikeIngGrammarBoxSection,
     })),
+  "song-lyrics": () =>
+    import("./customs/SongLyricsSection").then((m) => ({
+      default: m.SongLyricsSection,
+    })),
 };
 
 /** Stable React.lazy components — created once at module load, not during render. */

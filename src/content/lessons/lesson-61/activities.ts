@@ -3,6 +3,118 @@
  * Focus: Present Simple (+ / − / ? + he/she/it), gym vocab, collocations.
  */
 
+export const VIDEO61 = (file: string) =>
+  `${import.meta.env.BASE_URL}videos/lesson61/${file}`;
+
+/**
+ * Full lyric transcript of Petro's Morning Press.
+ * English stays visible; Ukrainian opens only when the line is clicked.
+ * Repeats are kept in sung order.
+ */
+const petroMorningPressLines = [
+  "Welcome Petro to the gym",
+  "Now we go and begin",
+  "We must run every day",
+  "To keep the fat away",
+  "On the bench we press",
+  "To build up the chest",
+  "Lifting iron in the zone",
+  "Stronger in the bone",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Daily routine at the gym",
+  "Getting fit, getting slim",
+  "Muscles grow every week",
+  "Reach the goal we seek",
+  "Bench press once again",
+  "Power through the pain",
+  "Health is wealth, you know",
+  "Watch your power grow",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Final push now, my friend",
+  "Petro is so strong",
+  "Final push now, my friend",
+  "To the very end",
+  "Lifting heavy, lifting right",
+  "Stronger in the light",
+  "Feel the power in your hands",
+  "Follow my commands",
+  "Petro is getting fit",
+  "And this is it",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Run, lift, get strong",
+  "Feel healthy all day long",
+  "Run, lift, get strong",
+  "Petro is so strong",
+  "Good job, Petro",
+  "You are so strong",
+  "Keep lifting every day",
+  "That is the way",
+  "Yeah, that's the end of our workout today. You did amazing, Petro. Stay strong. Peace out.",
+] as const;
+
+const petroMorningPressUa: Record<
+  (typeof petroMorningPressLines)[number],
+  string
+> = {
+  "Welcome Petro to the gym": "Ласкаво просимо, Петро, до спортзалу",
+  "Now we go and begin": "Зараз починаємо",
+  "We must run every day": "Треба бігати щодня",
+  "To keep the fat away": "Щоб не набирати зайве",
+  "On the bench we press": "На лаві робимо жим",
+  "To build up the chest": "Щоб накачати груди",
+  "Lifting iron in the zone": "Піднімаємо залізо в ритмі",
+  "Stronger in the bone": "Міцніші до самих кісток",
+  "Run, lift, get strong": "Біжи, піднімай, ставай сильним",
+  "Feel healthy all day long": "Почувайся здоровим цілий день",
+  "Petro is so strong": "Петро такий сильний",
+  "Daily routine at the gym": "Щоденна рутина в спортзалі",
+  "Getting fit, getting slim": "Стаємо у формі і стрункішими",
+  "Muscles grow every week": "М’язи ростуть щотижня",
+  "Reach the goal we seek": "Досягаємо мети",
+  "Bench press once again": "Знову жим лежачи",
+  "Power through the pain": "Сила крізь біль",
+  "Health is wealth, you know": "Здоров’я — це багатство, знаєш",
+  "Watch your power grow": "Дивись, як росте твоя сила",
+  "Final push now, my friend": "Останній ривок, друже",
+  "To the very end": "До самого кінця",
+  "Lifting heavy, lifting right": "Піднімай важко і правильно",
+  "Stronger in the light": "Сильніший на світлі",
+  "Feel the power in your hands": "Відчуй силу в руках",
+  "Follow my commands": "Слухай мої команди",
+  "Petro is getting fit": "Петро стає у формі",
+  "And this is it": "І це все",
+  "Good job, Petro": "Молодець, Петро",
+  "You are so strong": "Ти такий сильний",
+  "Keep lifting every day": "Продовжуй піднімати щодня",
+  "That is the way": "Ось так і треба",
+  "Yeah, that's the end of our workout today. You did amazing, Petro. Stay strong. Peace out.":
+    "Так, на сьогодні тренування закінчено. Ти молодець, Петро. Будь сильним. Бувай.",
+};
+
+export const petroMorningPressTranscript = petroMorningPressLines.map(
+  (en) => ({
+    en,
+    ua: petroMorningPressUa[en],
+  }),
+);
+
 /** 1 · Warm-up questions (activate go running / go swimming). */
 export const gymWarmUpPrompts = [
   "Do you like sport?",
@@ -340,6 +452,241 @@ export const gymSpeakPrompts = [
   "How often do you work out?",
   "What do you like doing at the gym?",
   "Do you prefer running or lifting weights?",
+] as const;
+
+/** Poster A · labelled cartoon “At the Gym”. */
+export const gymPosterLabelGaps = [
+  {
+    id: "pl1",
+    before: "He runs on the",
+    after: ".",
+    answers: ["treadmill"],
+    options: ["treadmill", "locker", "yoga mat", "gym bag"],
+  },
+  {
+    id: "pl2",
+    before: "The",
+    after: "stands next to the treadmill.",
+    answers: ["trainer"],
+    options: ["trainer", "locker", "water bottle", "skipping rope"],
+  },
+  {
+    id: "pl3",
+    before: "People put bags in the",
+    after: ".",
+    answers: ["locker"],
+    options: ["locker", "treadmill", "weight bench", "pull-up bar"],
+  },
+  {
+    id: "pl4",
+    before: "She rides the exercise",
+    after: ".",
+    answers: ["bike"],
+    options: ["bike", "bag", "mat", "rope"],
+  },
+  {
+    id: "pl5",
+    before: "The",
+    after: "are on the floor next to the weight bench.",
+    answers: ["dumbbells"],
+    options: ["dumbbells", "lockers", "trainers", "mats"],
+  },
+  {
+    id: "pl6",
+    before: "The yoga",
+    after: "is purple.",
+    answers: ["mat"],
+    options: ["mat", "bag", "bike", "bar"],
+  },
+  {
+    id: "pl7",
+    before: "I take a water",
+    after: "to the gym.",
+    answers: ["bottle"],
+    options: ["bottle", "rope", "bench", "bar"],
+  },
+  {
+    id: "pl8",
+    before: "She jumps with a skipping",
+    after: ".",
+    answers: ["rope"],
+    options: ["rope", "bag", "bike", "mat"],
+  },
+  {
+    id: "pl9",
+    before: "My clothes are in the gym",
+    after: ".",
+    answers: ["bag"],
+    options: ["bag", "locker", "bench", "bike"],
+  },
+  {
+    id: "pl10",
+    before: "The pull-up",
+    after: "is on the wall.",
+    answers: ["bar"],
+    options: ["bar", "bench", "bag", "bottle"],
+  },
+  {
+    id: "pl11",
+    before: "The item with “?” is a",
+    after: ".",
+    answers: ["barbell"],
+    options: ["barbell", "treadmill", "locker", "trainer"],
+  },
+] as const;
+
+/** Poster B · numbered EnglishClub picture. Look at the number, write the word. */
+export const gymPosterNumberGaps = [
+  {
+    id: "pn1",
+    before: "1 is",
+    after: ".",
+    answers: ["dumbbells"],
+  },
+  {
+    id: "pn2",
+    before: "2 is",
+    after: ".",
+    answers: ["kettlebells", "kettle bells"],
+  },
+  {
+    id: "pn3",
+    before: "7 is a punch",
+    after: ".",
+    answers: ["bag"],
+  },
+  {
+    id: "pn4",
+    before: "8 is boxing",
+    after: ".",
+    answers: ["gloves"],
+  },
+  {
+    id: "pn5",
+    before: "9 is a",
+    after: ".",
+    answers: ["barbell"],
+  },
+  {
+    id: "pn6",
+    before: "10 is a battle",
+    after: ".",
+    answers: ["rope"],
+  },
+  {
+    id: "pn7",
+    before: "11 is an exercise",
+    after: ".",
+    answers: ["ball"],
+  },
+  {
+    id: "pn8",
+    before: "13 is a jump",
+    after: ".",
+    answers: ["rope"],
+  },
+  {
+    id: "pn9",
+    before: "15 is a",
+    after: ".",
+    answers: ["treadmill"],
+  },
+  {
+    id: "pn10",
+    before: "16 is a leg",
+    after: ".",
+    answers: ["press"],
+  },
+  {
+    id: "pn11",
+    before: "17 is an exercise",
+    after: ".",
+    answers: ["bike"],
+  },
+  {
+    id: "pn12",
+    before: "18 is a personal",
+    after: ".",
+    answers: ["trainer"],
+  },
+  {
+    id: "pn13",
+    before: "19 is a",
+    after: ".",
+    answers: ["locker"],
+  },
+  {
+    id: "pn14",
+    before: "20 is a gym",
+    after: ".",
+    answers: ["bag"],
+  },
+] as const;
+
+/** Full sentences about the posters. Example button shows a model. */
+export const gymPosterSentences = [
+  {
+    id: "psent1",
+    ua: "Він бігає на біговій доріжці.",
+    answers: [
+      "He runs on the treadmill.",
+      "He is running on the treadmill.",
+    ],
+    example: "He runs on the treadmill.",
+  },
+  {
+    id: "psent2",
+    ua: "Тренер стоїть біля бігової доріжки.",
+    answers: [
+      "The trainer stands next to the treadmill.",
+      "The trainer is next to the treadmill.",
+    ],
+    example: "The trainer stands next to the treadmill.",
+  },
+  {
+    id: "psent3",
+    ua: "Я кладу спортивну сумку в шафку.",
+    answers: [
+      "I put my gym bag in the locker.",
+      "I put the gym bag in the locker.",
+    ],
+    example: "I put my gym bag in the locker.",
+  },
+  {
+    id: "psent4",
+    ua: "Вона стрибає на скакалці.",
+    answers: [
+      "She jumps with a skipping rope.",
+      "She jumps rope.",
+      "She uses a jump rope.",
+    ],
+    example: "She jumps with a skipping rope.",
+  },
+  {
+    id: "psent5",
+    ua: "Йога-килимок на підлозі.",
+    answers: [
+      "The yoga mat is on the floor.",
+      "The yoga mat is on the floor",
+    ],
+    example: "The yoga mat is on the floor.",
+  },
+  {
+    id: "psent6",
+    ua: "Вона їде на велотренажері.",
+    answers: [
+      "She rides the exercise bike.",
+      "She uses the exercise bike.",
+    ],
+    example: "She rides the exercise bike.",
+  },
+] as const;
+
+export const gymPosterSpeakPrompts = [
+  "Look at poster A. Say three sentences: He runs… / The trainer… / I need…",
+  "Look at poster B. Name five numbers: Number 1 is… Number 15 is…",
+  "Ask your teacher: Where is the water bottle? Where is the gym bag?",
+  "Say what you use: I use dumbbells. I don’t use a punch bag.",
 ] as const;
 
 /** Exit speaking · recycle new gym words with the teacher. */
