@@ -466,6 +466,26 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson61;
     },
   },
+  {
+    id: "62",
+    number: 62,
+    title: "Gym · again",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 62,
+    status: "published",
+    estimatedMinutes: 45,
+    hasHomework: false,
+    topic: "gym · flashcards · Present Simple · can/can't",
+    description:
+      "Продовження уроку 61: ті самі картки, речення про картинку, Present Simple і два gym-відео.",
+    route: "/lessons/62",
+    legacyRoute: "/lesson-62",
+    load: async () => {
+      const mod = await import("./lessons/lesson-62/lesson");
+      return mod.lesson62;
+    },
+  },
 ];
 
 export function getRegistryEntry(
