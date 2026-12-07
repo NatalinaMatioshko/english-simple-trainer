@@ -6,6 +6,25 @@ import type { LessonRegistryEntry } from "../types/lesson";
  */
 export const lessonRegistry: LessonRegistryEntry[] = [
   {
+    id: "trial",
+    number: 0,
+    title: "Пробний урок",
+    level: "?",
+    moduleId: "a1-present",
+    order: -1,
+    status: "published",
+    estimatedMinutes: 15,
+    hasHomework: false,
+    topic: "placement · present → past → plans → work",
+    description:
+      "15 хвилин розмови з новим учнем: теперішній час, минуле, плани й думка, коротка робоча ситуація.",
+    route: "/lessons/trial",
+    load: async () => {
+      const mod = await import("./lessons/trial/lesson");
+      return mod.trialLesson;
+    },
+  },
+  {
     id: "36",
     number: 36,
     title: "Present Simple · daily verbs",

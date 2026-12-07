@@ -55,7 +55,7 @@ export function isAppNavActive(pathname: string, to: string): boolean {
 export function isLessonWorkspacePath(pathname: string): boolean {
   return (
     /^\/lesson-\d+/.test(pathname) ||
-    /^\/lessons\/\d+$/.test(pathname) ||
+    /^\/lessons\/[^/]+$/.test(pathname) ||
     /^\/hw-\d+/.test(pathname) ||
     /^\/homework\/\d+/.test(pathname)
   );

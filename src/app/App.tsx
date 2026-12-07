@@ -226,6 +226,7 @@ function AppRoutes() {
           <Route path="/lesson-60" element={<Lesson60 />} />
           <Route path="/lesson-61" element={<Lesson61 />} />
           <Route path="/lesson-62" element={<Lesson62 />} />
+          <Route path="/trial" element={<Navigate to="/lessons/trial" replace />} />
           <Route path="/a1-level-test" element={<A1LevelTest />} />
           <Route path="/self-study" element={<SelfStudyReview />} />
           <Route path="/about-me" element={<AboutMePage />} />
