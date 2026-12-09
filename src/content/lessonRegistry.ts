@@ -486,6 +486,27 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson62;
     },
   },
+  {
+    id: "63",
+    number: 63,
+    title: "Study habits",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 63,
+    status: "published",
+    estimatedMinutes: 75,
+    hasHomework: true,
+    topic: "why / because · Let's / Shall we",
+    description:
+      "Звички навчання і пропозиції: why і because, Bianca, потім Let's / Shall we, кіно, ресторан і план на вихідні.",
+    route: "/lessons/63",
+    legacyRoute: "/lesson-63",
+    homeworkPath: "/hw-63",
+    load: async () => {
+      const mod = await import("./lessons/lesson-63/lesson");
+      return mod.lesson63;
+    },
+  },
 ];
 
 export function getRegistryEntry(
