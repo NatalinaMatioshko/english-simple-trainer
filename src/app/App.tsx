@@ -89,6 +89,7 @@ const HW60 = lazy(() => import("../pages/HW60"));
 const HW60Study = lazy(() => import("../pages/HW60Study"));
 const HW61 = lazy(() => import("../pages/HW61"));
 const HW63 = lazy(() => import("../pages/HW63"));
+const HW64 = lazy(() => import("../pages/HW64"));
 const Lesson42 = lazy(() => import("../pages/Lesson42"));
 const Lesson44 = lazy(() => import("../pages/Lesson44"));
 const Lesson45 = lazy(() => import("../pages/Lesson45"));
@@ -209,6 +210,7 @@ function AppRoutes() {
           <Route path="/hw-60-study" element={<HW60Study />} />
           <Route path="/hw-61" element={<HW61 />} />
           <Route path="/hw-63" element={<HW63 />} />
+          <Route path="/hw-64" element={<HW64 />} />
           <Route path="/lesson-42" element={<Lesson42 />} />
           <Route path="/lesson-44" element={<Lesson44 />} />
           <Route path="/lesson-45" element={<Lesson45 />} />

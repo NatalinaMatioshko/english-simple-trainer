@@ -1,4 +1,5 @@
 export const homeworkCovers: Record<string, string> = {
+  "64": "/images/lesson64/photo-a.png",
   "63": "/images/lesson63/picture-a.png",
   "61": "/images/lesson60/hobby-b.png",
   "60-study": "/images/lesson60/hobby-a.png",
@@ -54,6 +55,20 @@ export function homeworkHref(
 }
 
 export const homeworkByLesson = [
+  {
+    id: "64",
+    title: "Check and reflect",
+    href: "/hw-64",
+    tasks: [
+      { type: "text", text: "Prepositions of place (with Check)" },
+      { type: "text", text: "Object pronouns her / him / it / me / them / us (with Check)" },
+      { type: "text", text: "do / listen to / play / read / use / watch, then tick what is true for you" },
+      { type: "text", text: "love / hate / enjoy / like + -ing (with Check)" },
+      { type: "text", text: "Study verbs: take, pass, fail, do, use, go to, know, wrote (with Check)" },
+      { type: "text", text: "Why questions and because answers a–g (with Check)" },
+      { type: "text", text: "Reflect: confidence 1–5" },
+    ],
+  },
   {
     id: "63",
     title: "Study habits · flashcards",
