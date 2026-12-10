@@ -2172,6 +2172,194 @@ export const lessonAnalyses: LessonAnalysis[] = [
     takeaway:
       "Урок 61 добре відкрив тему gym і дав Петру великий пасивний словник, але speaking ще попереду. Найцінніше з уроку — персональна пісня, впізнавання слів і перші action-фрази з картинки. Наступний крок вузький: активувати вже введені слова в одному завершеному speaking-результаті, без нових глибоких пояснень.",
   },
+  {
+    id: "62",
+    title: "Gym · again",
+    topic: "gym recall · picture · can · Present Simple · membership",
+    lessonPath: "/lessons/62",
+    lead:
+      "Урок 62 закрив матеріал залу за одну годину: Петро згадував слова з уроку 61, збирав речення по картинці, пройшов can і Present Simple і дограв обидва діалоги — лавка і абонемент. Темп йому підійшов. Вільний монолог My gym так і не прозвучав цілим шматком: речення були, але кожне з підказкою.",
+    signal:
+      "Зал як тема закритий достатньо, щоб іти в урок 63. На старті 63 — лише 5 хвилин трьох фраз, які сьогодні ще розсипались: twice a week · I am done · I want to be.",
+    covered: [
+      "Recall слів уроку 61 · dumbbells · set · reps · warm up",
+      "Картинка · is running · treadmill · locker · yoga mat · exercise bike",
+      "Imperatives · can/can't · Present Simple +/−/?",
+      "True/False · towel / water bottle · on the treadmill",
+      "Переклад · Monday · Sunday · twice a week · want to be",
+      "Відео 8a · Are you done? · three more sets · share",
+      "Відео 8b · membership · monthly · included · day pass",
+    ],
+    result: [
+      "згадав сам або майже сам: dumbbells, set/sets, reps, light weights, train my legs, rest day, workout partner, treadmill, water bottle, towel, locker, membership, stretch, warm up;",
+      "на картинці зловив «зараз»: Is running, і після підказки зібрав on the treadmill, get fit, warm up and stretch, bag in the locker;",
+      "зібрав кілька повних моделей: He doesn't go to the gym on Sunday. · She loves running. · I want to be strong. · twice a week;",
+      "дограв абонемент до кінця: monthly, €40, pool isn't included, sauna is extra, day pass €10, I'll take the monthly, fill out this form, at the entrance;",
+      "сам сказав, що не чекав, що буде готовий, і що швидкий темп йому підійшов.",
+    ],
+    strengths: [
+      {
+        title: "Слова з минулого уроку вилізли",
+        tone: "ok",
+        quote: "Dumbbells. Set. Reps. Light weights.",
+        text: "Це вже не перше знайомство. Dumbbells, set, reps, light weights, rest day, workout partner, treadmill, towel, locker, membership він дотягував сам, хай і через криву вимову. Для уроку 62 це був правильний старт.",
+      },
+      {
+        title: "Картинка «зараз»",
+        tone: "ok",
+        quote: "Is running.",
+        text: "Коли його зупинили на «Petro run», він сам перейшов у момент: is running. Далі з опорою: on the treadmill, The trainer helps him get fit, warm up and stretch, His mat is on the floor.",
+      },
+      {
+        title: "Повні речення після однієї поправки",
+        tone: "ok",
+        text: "Кілька моделей він зібрав цілком, не окремим словом.",
+        bullets: [
+          "He doesn't go to the gym on Sunday.",
+          "I go to the gym twice a week.",
+          "She loves running.",
+          "I want to be strong.",
+          "I think I will take the monthly membership.",
+        ],
+      },
+      {
+        title: "Абонемент дограли",
+        tone: "ok",
+        quote: "Monthly, please.",
+        text: "Рольова гра з рецепції пройшла від Hello до Enjoy your workout: monthly / yearly, що входить, басейн не входить, сауна extra, day pass, expensive, ID, форма, entrance, години роботи. Для A1 це завершений діалог, не набір слів.",
+      },
+      {
+        title: "Темп",
+        tone: "ok",
+        quote: "I like we do it faster.",
+        text: "Він прямо сказав, що не думав, що буде готовий, і що швидка робота без довгих пояснень йому підійшла. Урок закінчився рівно в час, матеріал уроку 62 пройдений.",
+      },
+    ],
+    gaps: [
+      {
+        title: "Слово є, речення ще з діркою",
+        tone: "warn",
+        text: "Називає предмет, але збирає фразу криво. Це вже не «не знає слово», а дірка в chunk.",
+        pairHead: { left: "Сказав", right: "Модель" },
+        pairs: [
+          { left: "twice on week", right: "twice a week" },
+          { left: "I want be strong", right: "I want to be strong" },
+          { left: "she loves run", right: "She loves running" },
+          { left: "I done", right: "I am done" },
+          { left: "my back in the locker", right: "my bag / my backpack" },
+          { left: "at the team", right: "at the gym" },
+          { left: "She like sport", right: "She likes sport" },
+        ],
+      },
+      {
+        title: "Three more ≠ more than three",
+        tone: "warn",
+        quote: "I still have three more sets.",
+        text: "Він почув three more як «більше ніж три». На уроці це розібрали, але фраза ще не автоматична. Модель коротка: one more · two more sets · three more sets = ще один / ще два / ще три.",
+      },
+      {
+        title: "Can + дієслово без -ing",
+        tone: "warn",
+        text: "Після can тягне stretching. Питання What can he do? → He can warm up and stretch. Так само: I can swim. · I can't lift heavy weights.",
+      },
+      {
+        title: "Вільного монологу немає",
+        tone: "tip",
+        text: "Речень про зал було багато, але кожне виростало з питання або з українського речення. Цілого Tell me about your gym у 6–8 реченнях без підказки не було. Для уроку 63 це вже не окреме заняття: 5 хвилин на старті, і далі study habits.",
+      },
+    ],
+    corrections: [
+      {
+        title: "Go ahead — це не «користуйся»",
+        tone: "warn",
+        text: "Go ahead = давай, починай. «Користуйся» = use: You can use it. · Can we share this machine? Якщо лишити українське «користуйся» на Go ahead, він запише не ту пару.",
+      },
+      {
+        title: "Workout і do a workout",
+        tone: "warn",
+        text: "Він сказав do workout, і це прибрали до голого workout. Обидві робочі моделі краще лишити поруч, щоб не стерти правильну.",
+        pairHead: { left: "Модель", right: "Коли" },
+        pairs: [
+          { left: "I work out at the gym.", right: "дієслово" },
+          { left: "I do a workout.", right: "іменник, з a" },
+          { left: "a workout partner", right: "партнер по тренуванню" },
+        ],
+      },
+      {
+        title: "I am done",
+        tone: "warn",
+        text: "Are you done with the bench? → Yes, I am done. Не I done і не I finish як єдина заміна. Done тут уже готовий шматок з am/are, без лекції про дієприкметник.",
+      },
+      {
+        title: "Included і open — одним реченням",
+        tone: "tip",
+        text: "Пояснення «врахований / дієприкметник / пасив» у середині абонемента він не взяв: «щось ти кажеш». Йому вистачає двох готових рядків: The pool isn't included. · The sauna is extra. · We are open from 7 a.m. to 10 p.m.",
+      },
+      {
+        title: "Fit — це форма, не тільки «накачаний»",
+        tone: "tip",
+        text: "Get fit = стати у формі, бути в хорошій фізичній формі. «Накачаний» звужує слово. The trainer helps him get fit.",
+      },
+      {
+        title: "Warm і hot",
+        tone: "tip",
+        quote: "Warm up.",
+        text: "Hot = гарячий. Warm = теплий. Warm up = розігрітися. Він їх змішав на початку і до кінця уроку вже казав warm up сам. Цю пару варто лишити як є.",
+      },
+    ],
+    teacherGood: [
+      "Почала з пригадування, а не з нового списку: dumbbells, set, reps, machine vs car, warm vs hot.",
+      "Впіймала різницю, яку легко злити: battle rope і jump rope / skipping rope, car і machine, three more і more than three.",
+      "Після промаху давала зібрати ціле речення: Sunday, twice a week, loves running, want to be, will take.",
+      "Абонемент довели до кінця, а не зупинились на першій фразі.",
+      "Темп збігся з тим, чого він просив: швидко, без довгої демагогії, усі завдання уроку встигли.",
+    ],
+    teacherImprove: [
+      "«Користуйся» лишати для use. Go ahead окремо: давай, починай.",
+      "Не прибирати do з do a workout. Показати дві моделі і зупинитись.",
+      "I am done, isn't included, we are open — дати як фразу. Розбір дієприкметника в рольовій грі він не тримає.",
+      "Після кожної поправки — його повне речення вголос, один раз: I put my bag in the locker. · She loves running. · I am done.",
+      "На уроці 63 не відкривати зал заново. Три фрази на старті, далі why/because і Let's / Shall we.",
+    ],
+    nextGoal:
+      "Урок 63: звички навчання (why / because) і пропозиції (Let's / Shall we). Зал лише п'ятьма хвилинами на старті.",
+    nextGrammar: [
+      "I go to the gym twice a week. · I want to be strong. · I am done.",
+      "Why do you study English? · Because…",
+      "Let's… · Shall we…? · That's a great idea. · Sorry, I don't like it.",
+    ],
+    nextFlow: [
+      {
+        time: "5′",
+        title: "Три фрази із залу",
+        text: "Тільки ці, без нових слів: I go to the gym twice a week. · I want to be strong. · Are you done? — I am done. Якщо сказав — одразу в урок 63.",
+      },
+      {
+        time: "25′",
+        title: "Study habits",
+        text: "Картинки A–L, why і because, Bianca. Говоріння з учителем: Do you…? і відповідь із because.",
+      },
+      {
+        time: "25′",
+        title: "Suggestions",
+        text: "Фото A–C, аудіо 9.16–9.18, розмова Olivia і Dylan удвох, шість справ на вихідні. Групової роботи немає.",
+      },
+      {
+        time: "5′",
+        title: "Одне речення на вихід",
+        text: "Або Because I need English for my job. Або Let's go to the park on Saturday morning.",
+      },
+    ],
+    homework: [
+      "Те саме, що після уроку 61: картки залу 5–7 хв.",
+      "Шість речень At the gym, з цими трьома всередині: twice a week · I want to be · my bag is in the locker.",
+      "Voice 40–60 с: Tell me about the gym.",
+    ],
+    resultHeading: "Що вже є після уроку 62",
+    takeawayHeading: "Підсумок",
+    takeaway:
+      "Урок 62 зробив те, чого не вистачало після 61: Петро діставав слова сам і збирав з них речення, включно з цілим діалогом про абонемент. Темп йому підійшов. Лишились не нові теми, а кілька кривих шматків: twice a week, I am done, I want to be, bag не back. Їх вистачить на п'ять хвилин. Далі — урок 63.",
+  },
 ];
 
 export function getLessonAnalysis(id: string): LessonAnalysis | undefined {

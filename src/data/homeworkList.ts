@@ -1,4 +1,5 @@
 export const homeworkCovers: Record<string, string> = {
+  "63": "/images/lesson63/picture-a.png",
   "61": "/images/lesson60/hobby-b.png",
   "60-study": "/images/lesson60/hobby-a.png",
   "60": "/images/lesson60/hobby-a.png",
@@ -53,6 +54,17 @@ export function homeworkHref(
 }
 
 export const homeworkByLesson = [
+  {
+    id: "63",
+    title: "Study habits",
+    href: "/hw-63",
+    tasks: [
+      { type: "text", text: "Flashcards: study phrases and why / because" },
+      { type: "text", text: "Complete the sentences: dictionary, course, failed, passed…" },
+      { type: "text", text: "Bianca: match questions with A–E" },
+      { type: "text", text: "Write 4 sentences about your study habits, with because" },
+    ],
+  },
   {
     id: "61",
     title: "Gym",
