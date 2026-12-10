@@ -1,7 +1,6 @@
 import type { Lesson } from "../../../types/lesson";
 import {
   AUDIO63,
-  IMG63,
   becauseListenTranscript,
   biancaAnswers,
   biancaFollowUps,
@@ -11,9 +10,8 @@ import {
   dialogueGaps,
   dialogueTranscript,
   phraseListenTranscript,
-  pictureMatch,
-  pictureMatchBank,
-  studyPictures,
+  pictureFlashcards,
+  picturePhraseOptions,
   studySentenceGaps,
   studySpeakPrompts,
   whyExamples,
@@ -34,6 +32,16 @@ import {
   weekendSlots,
 } from "./suggestions";
 import { studyFlashcards } from "./vocabulary";
+
+function phraseItems(ids: readonly string[]) {
+  return ids.map((id) => {
+    const item = phraseSources.find((row) => row.id === id);
+    if (!item) {
+      throw new Error(`Unknown phrase ${id}`);
+    }
+    return { id: item.id, phrase: item.phrase, answer: item.conversation };
+  });
+}
 
 export const lesson63: Lesson = {
   id: "63",
@@ -67,15 +75,13 @@ export const lesson63: Lesson = {
     { href: "#l63-audio-phrases", label: "1b · 9.12" },
     { href: "#l63-sentences", label: "2 Sentences" },
     { href: "#l63-speak-habits", label: "3 Speak" },
-    { href: "#l63-read", label: "4a Read" },
-    { href: "#l63-match-q", label: "4a Match" },
+    { href: "#l63-read", label: "4a Because" },
     { href: "#l63-audio-bianca", label: "4a · 9.13" },
     { href: "#l63-follow", label: "4b Answers" },
     { href: "#l63-grammar", label: "5 Grammar" },
-    { href: "#l63-why", label: "5 Why…?" },
     { href: "#l63-audio-because", label: "6 · 9.14" },
-    { href: "#l63-dialogue", label: "7a Dialogue" },
     { href: "#l63-audio-dialogue", label: "7a · 9.15" },
+    { href: "#l63-dialogue", label: "7a Dialogue" },
     { href: "#l63-role", label: "7b Speak" },
     { href: "#l63-prepare", label: "8 Prepare" },
     { href: "#l63-speak", label: "9 Speak" },
@@ -85,12 +91,11 @@ export const lesson63: Lesson = {
     { href: "#l63-audio-16", label: "9.16" },
     { href: "#l63-photo-match", label: "9D Match" },
     { href: "#l63-choose", label: "9D Choose" },
-    { href: "#l63-phrases", label: "Phrases" },
-    { href: "#l63-sources", label: "9D Which" },
+    { href: "#l63-phrases", label: "9D Phrases" },
     { href: "#l63-audio-17", label: "9.17" },
     { href: "#l63-sug-cards", label: "Let's" },
-    { href: "#l63-order", label: "9D Order" },
     { href: "#l63-audio-18", label: "9.18" },
+    { href: "#l63-order", label: "9D Order" },
     { href: "#l63-practise", label: "9D Read" },
     { href: "#l63-plan", label: "Weekend" },
     { href: "#l63-weekend", label: "9D Speak" },
@@ -114,17 +119,15 @@ export const lesson63: Lesson = {
       id: "l63-pictures",
       kicker: "1a",
       title: "Pictures A–L",
-      description: "Подивись на малюнки. Потім з’єднай літеру з фразою.",
-      componentKey: "photo-gallery",
+      description: "Подивись на малюнок і скажи фразу. Потім переверни картку.",
+      componentKey: "image-vocab-flip",
       props: {
-        fit: "contain",
-        compact: true,
-        images: studyPictures.map((pic) => ({
-          id: pic.id,
-          src: IMG63(pic.file),
-          alt: pic.alt,
-          caption: pic.id,
-          fit: "contain" as const,
+        backLabel: "English",
+        cards: pictureFlashcards.map((card) => ({
+          src: card.src,
+          alt: card.alt,
+          back: card.back,
+          speak: card.back,
         })),
       },
     },
@@ -133,15 +136,20 @@ export const lesson63: Lesson = {
       id: "l63-match",
       kicker: "1a",
       title: "Match pictures A–L with the phrases",
-      description: "Натисни фразу, потім картинку. Або перетягни.",
-      componentKey: "word-drag-match",
+      description: "Під кожним малюнком A–L обери фразу.",
+      componentKey: "photo-sentence-match",
       props: {
-        items: pictureMatch.map((item) => ({
-          id: item.id,
-          prompt: item.prompt,
-          answer: item.answer,
+        fit: "contain",
+        images: pictureFlashcards.map((card) => ({
+          id: card.id,
+          src: card.src,
+          alt: card.alt,
+          answer: card.back,
         })),
-        words: [...pictureMatchBank],
+        options: picturePhraseOptions.map((option) => ({
+          value: option.value,
+          label: option.label,
+        })),
       },
     },
     {
@@ -222,27 +230,26 @@ export const lesson63: Lesson = {
       note: "Один учень і вчитель. Питай і відповідай по черзі.",
     },
     {
-      type: "text",
+      type: "custom",
       id: "l63-read",
-      kicker: "4a · Reading",
-      title: "Because…",
-      description: "Прочитай про Bianca Costa. Потім з’єднай питання з відповідями.",
-      body: biancaIntro,
-      readingBox: true,
-      bullets: biancaAnswers.map((item) => `${item.id} ${item.text}`),
-    },
-    {
-      type: "multipleChoiceGroup",
-      id: "l63-match-q",
       kicker: "4a",
-      title: "Match questions 1–5 with answers A–E",
-      choiceMode: "ab",
-      items: biancaQuestions.map((item) => ({
-        id: item.id,
-        prompt: item.question,
-        options: ["A", "B", "C", "D", "E"],
-        correctAnswer: item.answer,
-      })),
+      title: "Read and match",
+      description: "Прочитай. З’єднай питання 1–5 з відповідями A–E.",
+      componentKey: "because-match",
+      props: {
+        heading: "Because …",
+        intro: biancaIntro,
+        highlight: "Bianca Costa",
+        questions: biancaQuestions.map((item) => ({
+          id: item.id,
+          question: item.question,
+          answer: item.answer,
+        })),
+        answers: biancaAnswers.map((item) => ({
+          id: item.id,
+          text: item.text,
+        })),
+      },
     },
     {
       type: "custom",
@@ -274,34 +281,25 @@ export const lesson63: Lesson = {
       })),
     },
     {
-      type: "text",
+      type: "custom",
       id: "l63-grammar",
       kicker: "5 · Grammar",
-      title: "why and because",
-      description: "Питання про причину — why. Причина — because.",
-      body: "Why + be · Why is English difficult for you?",
-      bullets: [
-        "Why + do + subject + verb · Why do you study English?",
-        "Why + have + subject + got · Why have you got four lessons this week?",
-        "Statement + because + reason · I study English because I need it for my job.",
-        "Bianca studies English because she uses it for her work.",
-        "English is difficult for Bianca because she can't remember all the new words.",
-      ],
-    },
-    {
-      type: "fillBlank",
-      id: "l63-why",
-      kicker: "5",
-      title: "Write the Why questions from the text",
-      description: "Якщо важко — натисни «приклад».",
-      items: whyExamples.map((item) => ({
-        id: item.id,
-        before: item.before,
-        after: item.after,
-        correctAnswers: [...item.answers],
-        example: item.example,
-        wide: true,
-      })),
+      title: "Read and complete the grammar box",
+      description: "Дивись вправу 4a.",
+      componentKey: "why-because-grammar",
+      props: {
+        boxTitle: "why and because",
+        doGaps: whyExamples.slice(0, 3).map((item) => ({
+          id: item.id,
+          answer: item.answers[0],
+          answers: [...item.answers],
+        })),
+        haveGaps: whyExamples.slice(3).map((item) => ({
+          id: item.id,
+          answer: item.answers[0],
+          answers: [...item.answers],
+        })),
+      },
     },
     {
       type: "custom",
@@ -319,24 +317,11 @@ export const lesson63: Lesson = {
       },
     },
     {
-      type: "fillBlank",
-      id: "l63-dialogue",
-      kicker: "7a",
-      title: "Esma and Pierre",
-      description: "because — тричі, why — двічі. Потім перевір аудіо.",
-      chips: ["because", "do", "do you", "I", "it's", "where", "why"],
-      items: dialogueGaps.map((item) => ({
-        id: item.id,
-        before: item.before,
-        after: item.after,
-        correctAnswers: [...item.answers],
-      })),
-    },
-    {
       type: "custom",
       id: "l63-audio-dialogue",
       kicker: "7a · Audio 9.15",
-      title: "Listen and check",
+      title: "Listen",
+      description: "Спочатку послухай Esma і Pierre.",
       componentKey: "native-audio",
       props: {
         src: AUDIO63(15),
@@ -345,6 +330,20 @@ export const lesson63: Lesson = {
         exercise: "7a",
         transcriptLines: [...dialogueTranscript],
       },
+    },
+    {
+      type: "fillBlank",
+      id: "l63-dialogue",
+      kicker: "7a",
+      title: "Esma and Pierre",
+      description: "Заповни розмову. because — тричі, why — двічі.",
+      chips: ["because", "do", "do you", "I", "it's", "where", "why"],
+      items: dialogueGaps.map((item) => ({
+        id: item.id,
+        before: item.before,
+        after: item.after,
+        correctAnswers: [...item.answers],
+      })),
     },
     {
       type: "speakingPrompt",
@@ -415,15 +414,13 @@ export const lesson63: Lesson = {
       kicker: "9D · 1a",
       title: "Look at the photos",
       description: "A — кіно. B — ресторан. C — вітальня.",
-      componentKey: "photo-gallery",
+      componentKey: "place-photo-strip",
       props: {
-        fit: "contain",
+        goal: "make and respond to suggestions",
+        instruction: "Look at the photos. What can you do there?",
         images: placePhotos.map((photo) => ({
-          id: photo.id,
           src: IMG_SUG(photo.file),
-          alt: photo.alt,
-          caption: photo.id,
-          fit: "contain" as const,
+          alt: `Photo ${photo.id}. ${photo.alt}`,
         })),
       },
     },
@@ -458,17 +455,26 @@ export const lesson63: Lesson = {
       },
     },
     {
-      type: "multipleChoiceGroup",
+      type: "custom",
       id: "l63-photo-match",
       kicker: "9D · 1b",
       title: "Match the conversations with photos A–C",
-      choiceMode: "ab",
-      items: photoMatch.map((item) => ({
-        id: item.id,
-        prompt: item.prompt,
-        options: ["A", "B", "C"],
-        correctAnswer: item.answer,
-      })),
+      description: "Під кожним фото обери розмову.",
+      componentKey: "photo-sentence-match",
+      props: {
+        fit: "contain",
+        images: placePhotos.map((photo) => ({
+          id: photo.id,
+          src: IMG_SUG(photo.file),
+          alt: photo.alt,
+          answer:
+            photoMatch.find((item) => item.answer === photo.id)?.prompt ?? "",
+        })),
+        options: photoMatch.map((item) => ({
+          value: item.prompt,
+          label: item.prompt,
+        })),
+      },
     },
     {
       type: "multipleChoiceGroup",
@@ -485,32 +491,34 @@ export const lesson63: Lesson = {
       })),
     },
     {
-      type: "text",
+      type: "custom",
       id: "l63-phrases",
-      kicker: "Useful phrases",
-      title: "Suggestions",
-      description: "Фрази з трьох розмов.",
-      body: "Let's і Shall we — це пропозиція. Далі так або ні.",
-      bullets: [
-        "Making suggestions · Let's do something! · Shall we go at 7.30?",
-        "Saying yes · That's a great idea! · Good idea.",
-        "Saying no · Sorry, I don't like it. · Hmm, I went there last week.",
-        "Making plans · When shall we go? · Where shall we go? · What shall we watch?",
-      ],
-    },
-    {
-      type: "multipleChoiceGroup",
-      id: "l63-sources",
       kicker: "9D · 2b",
-      title: "Which conversation: 1, 2, or 3?",
-      description: "Послухай ще раз і скажи, з якої розмови кожна фраза.",
-      choiceMode: "ab",
-      items: phraseSources.map((item) => ({
-        id: item.id,
-        prompt: item.phrase,
-        options: ["1", "2", "3"],
-        correctAnswer: item.conversation,
-      })),
+      title:
+        "Listen again. Which conversation do the phrases in the Useful phrases box come from: 1, 2 or 3?",
+      description: "Біля кожної фрази обери розмову 1, 2 або 3.",
+      componentKey: "useful-phrases",
+      props: {
+        boxTitle: "Useful phrases",
+        groups: [
+          {
+            heading: "Making suggestions",
+            items: phraseItems(["p1", "p2"]),
+          },
+          {
+            heading: "Saying yes to suggestions",
+            items: phraseItems(["p3", "p4"]),
+          },
+          {
+            heading: "Saying no to suggestions",
+            items: phraseItems(["p5", "p6"]),
+          },
+          {
+            heading: "Making plans",
+            items: phraseItems(["p7", "p8", "p9"]),
+          },
+        ],
+      },
     },
     {
       type: "custom",
@@ -546,6 +554,21 @@ export const lesson63: Lesson = {
     },
     {
       type: "custom",
+      id: "l63-audio-18",
+      kicker: "9D · Audio 9.18",
+      title: "Listen and check",
+      description: "Olivia і Dylan. Перевір порядок.",
+      componentKey: "native-audio",
+      props: {
+        src: AUDIO_SUG(18),
+        trackLabel: "Audio 9.18",
+        title: "Olivia and Dylan",
+        exercise: "3a",
+        transcriptLines: [...suggestionTranscript],
+      },
+    },
+    {
+      type: "custom",
       id: "l63-order",
       kicker: "9D · 3a",
       title: "Put the conversation in order",
@@ -558,21 +581,6 @@ export const lesson63: Lesson = {
           text: line.text,
           order: line.order,
         })),
-      },
-    },
-    {
-      type: "custom",
-      id: "l63-audio-18",
-      kicker: "9D · Audio 9.18",
-      title: "Listen and check",
-      description: "Olivia і Dylan. Перевір порядок.",
-      componentKey: "native-audio",
-      props: {
-        src: AUDIO_SUG(18),
-        trackLabel: "Audio 9.18",
-        title: "Olivia and Dylan",
-        exercise: "3a",
-        transcriptLines: [...suggestionTranscript],
       },
     },
     {

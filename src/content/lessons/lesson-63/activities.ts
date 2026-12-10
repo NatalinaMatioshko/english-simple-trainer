@@ -41,28 +41,21 @@ export const studyPhrases = [
 /** Unit 9 Recording 12 · listen and repeat, book order. */
 export const phraseListenTranscript = studyPhrases.map((item) => item.phrase);
 
-export const pictureMatch = [...studyPhrases]
-  .sort((a, b) => a.letter.localeCompare(b.letter))
-  .map((item) => ({
-    id: item.letter,
-    prompt: `Picture ${item.letter}`,
-    answer: item.phrase,
-  }));
+/** Picture A–L on the front, the book phrase on the back. */
+export const pictureFlashcards = studyPictures.map((pic) => {
+  const phrase = studyPhrases.find((item) => item.letter === pic.id);
+  return {
+    id: pic.id,
+    src: IMG63(pic.file),
+    alt: `Picture ${pic.id}`,
+    back: phrase?.phrase ?? pic.id,
+  };
+});
 
-export const pictureMatchBank = [
-  "take an exam",
-  "go to the library",
-  "make notes",
-  "fail an exam",
-  "do my homework",
-  "know the answer",
-  "write on the board",
-  "do online practice",
-  "use a dictionary",
-  "pass an exam",
-  "can't remember a word",
-  "take a course",
-] as const;
+export const picturePhraseOptions = studyPhrases.map((item) => ({
+  value: item.phrase,
+  label: item.phrase,
+}));
 
 export const studySentenceGaps = [
   {
