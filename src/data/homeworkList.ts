@@ -56,13 +56,11 @@ export function homeworkHref(
 export const homeworkByLesson = [
   {
     id: "63",
-    title: "Study habits",
+    title: "Study habits · flashcards",
     href: "/hw-63",
     tasks: [
-      { type: "text", text: "Flashcards: study phrases and why / because" },
-      { type: "text", text: "Complete the sentences: dictionary, course, failed, passed…" },
-      { type: "text", text: "Bianca: match questions with A–E" },
-      { type: "text", text: "Write 4 sentences about your study habits, with because" },
+      { type: "text", text: "Flashcards: study-habit phrases (UA → EN)" },
+      { type: "text", text: "Flashcards: suggestion phrases (UA → EN)" },
     ],
   },
   {
