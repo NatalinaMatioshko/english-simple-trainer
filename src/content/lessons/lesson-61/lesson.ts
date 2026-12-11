@@ -168,13 +168,16 @@ export const lesson61: Lesson = {
       },
     },
     {
-      type: "text",
+      type: "custom",
       id: "l61-song-transcript",
       kicker: "Transcript",
       title: "Full lyrics",
-      description: "Повний текст у тому порядку, як його співають.",
-      body: "Chorus: Run, lift, get strong. Feel healthy all day long. Petro is so strong.",
-      bullets: [...petroMorningPressTranscript],
+      description:
+        "Повний текст у тому порядку, як його співають. Натисни рядок, щоб побачити переклад.",
+      componentKey: "song-lyrics",
+      props: {
+        lines: petroMorningPressTranscript.map((line) => ({ ...line })),
+      },
     },
     {
       type: "text",

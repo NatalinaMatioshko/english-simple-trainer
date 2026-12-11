@@ -160,6 +160,26 @@ export const customSectionLoaders: Record<
     import("./customs/LikeIngGrammarBoxSection").then((m) => ({
       default: m.LikeIngGrammarBoxSection,
     })),
+  "song-lyrics": () =>
+    import("./customs/SongLyricsSection").then((m) => ({
+      default: m.SongLyricsSection,
+    })),
+  "because-match": () =>
+    import("./customs/BecauseMatchSection").then((m) => ({
+      default: m.BecauseMatchSection,
+    })),
+  "why-because-grammar": () =>
+    import("./customs/WhyBecauseGrammarSection").then((m) => ({
+      default: m.WhyBecauseGrammarSection,
+    })),
+  "place-photo-strip": () =>
+    import("./customs/PlacePhotoStripSection").then((m) => ({
+      default: m.PlacePhotoStripSection,
+    })),
+  "useful-phrases": () =>
+    import("./customs/UsefulPhrasesSection").then((m) => ({
+      default: m.UsefulPhrasesSection,
+    })),
 };
 
 /** Stable React.lazy components — created once at module load, not during render. */

@@ -466,6 +466,47 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson61;
     },
   },
+  {
+    id: "62",
+    number: 62,
+    title: "Gym · again",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 62,
+    status: "published",
+    estimatedMinutes: 45,
+    hasHomework: false,
+    topic: "gym · flashcards · Present Simple · can/can't",
+    description:
+      "Продовження уроку 61: ті самі картки, речення про картинку, Present Simple і два gym-відео.",
+    route: "/lessons/62",
+    legacyRoute: "/lesson-62",
+    load: async () => {
+      const mod = await import("./lessons/lesson-62/lesson");
+      return mod.lesson62;
+    },
+  },
+  {
+    id: "63",
+    number: 63,
+    title: "Study habits",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 63,
+    status: "published",
+    estimatedMinutes: 75,
+    hasHomework: true,
+    topic: "why / because · Let's / Shall we",
+    description:
+      "Звички навчання і пропозиції: why і because, Bianca, потім Let's / Shall we, кіно, ресторан і план на вихідні.",
+    route: "/lessons/63",
+    legacyRoute: "/lesson-63",
+    homeworkPath: "/hw-63",
+    load: async () => {
+      const mod = await import("./lessons/lesson-63/lesson");
+      return mod.lesson63;
+    },
+  },
 ];
 
 export function getRegistryEntry(

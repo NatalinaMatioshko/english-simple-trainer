@@ -88,6 +88,8 @@ const HW59 = lazy(() => import("../pages/HW59"));
 const HW60 = lazy(() => import("../pages/HW60"));
 const HW60Study = lazy(() => import("../pages/HW60Study"));
 const HW61 = lazy(() => import("../pages/HW61"));
+const HW63 = lazy(() => import("../pages/HW63"));
+const HW64 = lazy(() => import("../pages/HW64"));
 const Lesson42 = lazy(() => import("../pages/Lesson42"));
 const Lesson44 = lazy(() => import("../pages/Lesson44"));
 const Lesson45 = lazy(() => import("../pages/Lesson45"));
@@ -107,6 +109,8 @@ const Lesson58 = lazy(() => import("../pages/Lesson58"));
 const Lesson59 = lazy(() => import("../pages/Lesson59"));
 const Lesson60 = lazy(() => import("../pages/Lesson60"));
 const Lesson61 = lazy(() => import("../pages/Lesson61"));
+const Lesson62 = lazy(() => import("../pages/Lesson62"));
+const Lesson63 = lazy(() => import("../pages/Lesson63"));
 const LessonPage = lazy(() => import("../features/lessons/LessonPage"));
 const A1LevelTest = lazy(() => import("../pages/A1LevelTest"));
 const ExtraResources = lazy(() => import("../pages/ExtraResources"));
@@ -205,6 +209,8 @@ function AppRoutes() {
           <Route path="/hw-60" element={<HW60 />} />
           <Route path="/hw-60-study" element={<HW60Study />} />
           <Route path="/hw-61" element={<HW61 />} />
+          <Route path="/hw-63" element={<HW63 />} />
+          <Route path="/hw-64" element={<HW64 />} />
           <Route path="/lesson-42" element={<Lesson42 />} />
           <Route path="/lesson-44" element={<Lesson44 />} />
           <Route path="/lesson-45" element={<Lesson45 />} />
@@ -224,6 +230,8 @@ function AppRoutes() {
           <Route path="/lesson-59" element={<Lesson59 />} />
           <Route path="/lesson-60" element={<Lesson60 />} />
           <Route path="/lesson-61" element={<Lesson61 />} />
+          <Route path="/lesson-62" element={<Lesson62 />} />
+          <Route path="/lesson-63" element={<Lesson63 />} />
           <Route path="/a1-level-test" element={<A1LevelTest />} />
           <Route path="/self-study" element={<SelfStudyReview />} />
           <Route path="/about-me" element={<AboutMePage />} />
