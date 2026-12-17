@@ -82,14 +82,20 @@ const completedPath: StageSummary[] = [
     summary:
       "Habits and housework, can / can’t, a week review, yesterday, polite requests, a nice place, good days and dates, how was it, train tickets, regular -ed, a bad day with irregular verbs, then Good places with Did you…? and greetings. Lesson 57 repeats Lesson 56 without the opening video.",
   },
+  {
+    range: "Lessons 59–64",
+    title: "Photos, hobbies, gym, and study habits",
+    summary:
+      "Family photos and object pronouns, hobbies with like + -ing, gym with Present Simple and can/can’t, then study habits with why / because and Let's / Shall we. Lesson 64 repeats that material from the flashcards through the weekend plan.",
+  },
 ];
 
 const nextLessonsSummary: StageSummary[] = [
   {
-    range: "Lessons 60–65",
-    title: "Hobbies, plans, invitations",
+    range: "Lessons 65–66",
+    title: "Plans and invitations",
     summary:
-      "Hobbies with like + -ing, gym and exercise, suggestions, goals with would like, then going to plans, seasons, and invitations.",
+      "be going to for plans and the year, then invitations: Would you like to…? and Yes, I’d love to / Sorry, I can’t.",
   },
 ];
 
@@ -857,7 +863,7 @@ const roadmapLessons: Lesson[] = [
     listening: "Read-aloud dialogue (trainer / student)",
     review: "Hobbies (L60); go running / go swimming",
     category: "general",
-    status: "current",
+    status: "completed",
     route: "/lessons/61",
   },
   {
@@ -869,7 +875,7 @@ const roadmapLessons: Lesson[] = [
     listening: "Sharing a machine · gym membership",
     review: "Gym (L61)",
     category: "general",
-    status: "next",
+    status: "completed",
     route: "/lessons/62",
   },
   {
@@ -881,19 +887,20 @@ const roadmapLessons: Lesson[] = [
     listening: "Audio 9.12–9.18 · Bianca · Olivia and Dylan",
     review: "Gym (L62)",
     category: "general",
-    status: "next",
+    status: "completed",
     route: "/lessons/63",
   },
   {
     id: 64,
-    title: "Party time",
-    grammar: "be going to (plans)",
-    vocabulary: "party vocabulary: invite, decorate, bring, celebrate…",
-    speaking: "Talk about plans for a party",
-    listening: "going to · party plans",
+    title: "Study habits · again",
+    grammar: "why and because · Let's / Shall we",
+    vocabulary: "study phrases from Lesson 63",
+    speaking: "Because answers, then a weekend plan with your teacher",
+    listening: "Audio 9.14–9.18 · Esma and Pierre · Olivia and Dylan",
     review: "Study habits (L63)",
     category: "general",
-    status: "next",
+    status: "current",
+    route: "/lessons/64",
   },
   {
     id: 65,
@@ -902,7 +909,7 @@ const roadmapLessons: Lesson[] = [
     vocabulary: "seasons · time expressions for the year",
     speaking: "Ask and answer about plans for the year",
     listening: "Linking words · plan dialogues",
-    review: "Party time (L64)",
+    review: "Study habits · again (L64)",
     category: "general",
     status: "next",
   },
@@ -1087,12 +1094,12 @@ export default function RoadmapSection() {
     <section className="roadmap-layout">
       <aside className="roadmap-sidebar panel">
         <p className="page-kicker">Learning path</p>
-        <h2>Roadmap for Lessons 1–64</h2>
+        <h2>Roadmap for Lessons 1–66</h2>
         <p className="roadmap-lead">
           The course moves from self-introduction and <strong>to be</strong> to
           daily routines, town English, have got, time and the week, a first
           Past Simple step, food and café English — then habits, skills,
-          past stories, hobbies, and future plans.
+          past stories, hobbies, the gym, study habits, and future plans.
         </p>
 
         <div className="roadmap-current">
@@ -1113,8 +1120,8 @@ export default function RoadmapSection() {
           <p>
             First the student learns who they are, then what they do every day,
             then where and when things happen. Next come habits and skills,
-            stronger Past Simple stories, photos and hobbies, then goals and
-            plans with going to.
+            stronger Past Simple stories, photos, hobbies, the gym, and
+            why / because, then goals and plans with going to.
           </p>
         </div>
       </aside>
@@ -1156,11 +1163,11 @@ export default function RoadmapSection() {
           <section className="roadmap-block">
             <div className="roadmap-block-head">
               <p className="roadmap-mini-label">Full timeline</p>
-              <h3>Lessons 1–64</h3>
+              <h3>Lessons 1–66</h3>
               <p>
-                Interactive lessons are live through Gym (Lesson 61): Present
-                Simple, can/can’t, and gym vocabulary. Lesson 60 covers hobbies
-                with like + -ing. Lessons 62–65 are planned next.
+                Interactive lessons are live through Study habits · again
+                (Lesson 64): flashcards, sentences, why / because, and
+                suggestions. Lessons 65–66 are planned next.
               </p>
             </div>
 

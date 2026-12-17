@@ -32,17 +32,19 @@ export function PlacePhotoStripSection({
     <section id={section.id} className="lw-block panel">
       {section.kicker ? <p className="page-kicker">{section.kicker}</p> : null}
       <div className="pps-strip">
-        <p className="pps-goal">
-          <span className="pps-goal-mark" aria-hidden="true">
-            ›
-          </span>
-          <span>
-            <strong>Goal:</strong> {goal}
-          </span>
-        </p>
         <div className="pps-row">
-          {images.map((photo) => (
+          {images.map((photo, index) => (
             <figure key={photo.src} className="pps-photo">
+              {index === 0 ? (
+                <p className="pps-goal">
+                  <span className="pps-goal-mark" aria-hidden="true">
+                    ›
+                  </span>
+                  <span>
+                    <strong>Goal:</strong> {goal}
+                  </span>
+                </p>
+              ) : null}
               <button
                 type="button"
                 className="pps-zoom"

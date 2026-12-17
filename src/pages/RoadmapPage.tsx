@@ -45,9 +45,8 @@ export default function RoadmapPage() {
             />
           </h1>
           <p className="page-subtitle">
-            A simple learning hub. Live lessons now go through Gym (Lesson 61):
-            Present Simple, can/can’t, and gym vocabulary with interactive
-            practice.
+            A simple learning hub. Live lessons now go through Study habits ·
+            again (Lesson 64): flashcards, why / because, and suggestions.
           </p>
         </div>
         <FaceButton />

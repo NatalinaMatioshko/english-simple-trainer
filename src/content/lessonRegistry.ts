@@ -507,6 +507,26 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson63;
     },
   },
+  {
+    id: "64",
+    number: 64,
+    title: "Study habits · again",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 64,
+    status: "published",
+    estimatedMinutes: 60,
+    hasHomework: false,
+    topic: "study phrases · why / because · Let's / Shall we",
+    description:
+      "Ще раз картки і речення з уроку 63, приклади why/because, потім усе від Audio 9.14 до плану на вихідні.",
+    route: "/lessons/64",
+    legacyRoute: "/lesson-64",
+    load: async () => {
+      const mod = await import("./lessons/lesson-64/lesson");
+      return mod.lesson64;
+    },
+  },
 ];
 
 export function getRegistryEntry(
