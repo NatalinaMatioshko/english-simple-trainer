@@ -112,6 +112,8 @@ const Lesson61 = lazy(() => import("../pages/Lesson61"));
 const Lesson62 = lazy(() => import("../pages/Lesson62"));
 const Lesson63 = lazy(() => import("../pages/Lesson63"));
 const Lesson64 = lazy(() => import("../pages/Lesson64"));
+const Lesson65 = lazy(() => import("../pages/Lesson65"));
+const Lesson66 = lazy(() => import("../pages/Lesson66"));
 const LessonPage = lazy(() => import("../features/lessons/LessonPage"));
 const A1LevelTest = lazy(() => import("../pages/A1LevelTest"));
 const ExtraResources = lazy(() => import("../pages/ExtraResources"));
@@ -234,6 +236,8 @@ function AppRoutes() {
           <Route path="/lesson-62" element={<Lesson62 />} />
           <Route path="/lesson-63" element={<Lesson63 />} />
           <Route path="/lesson-64" element={<Lesson64 />} />
+          <Route path="/lesson-65" element={<Lesson65 />} />
+          <Route path="/lesson-66" element={<Lesson66 />} />
           <Route path="/a1-level-test" element={<A1LevelTest />} />
           <Route path="/self-study" element={<SelfStudyReview />} />
           <Route path="/about-me" element={<AboutMePage />} />

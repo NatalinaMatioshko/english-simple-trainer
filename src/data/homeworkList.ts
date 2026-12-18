@@ -67,6 +67,7 @@ export const homeworkByLesson = [
       { type: "text", text: "Study verbs: take, pass, fail, do, use, go to, know, wrote (with Check)" },
       { type: "text", text: "Why questions and because answers a–g (with Check)" },
       { type: "text", text: "Reflect: confidence 1–5" },
+      { type: "text", text: "Audio 9.18, then put Olivia and Dylan in order" },
     ],
   },
   {

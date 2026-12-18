@@ -2,7 +2,15 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { HomeworkSubmit } from "../components/HomeworkSubmit";
 import { CheckBar } from "../components/lesson38/L38Ui";
 import { gapInputClass } from "../components/lesson31/gapInputClass";
+import {
+  AUDIO_SUG,
+  suggestionLines,
+  suggestionTranscript,
+} from "../content/lessons/lesson-63/suggestions";
+import { LineOrderSection } from "../features/lessons/customs/LineOrderSection";
+import { NativeAudioSection } from "../features/lessons/customs/NativeAudioSection";
 import { matchesAnyAnswer } from "../utils/text";
+import "../features/lessons/lessonWorkspace.css";
 import "../styles/lesson22.css";
 import "../styles/lesson25.css";
 
@@ -454,7 +462,7 @@ function likeGaps(): Gap[] {
   );
 }
 
-/** Homework page only. There is no lesson 64. */
+/** Check and reflect 9, plus Audio 9.18 and the Olivia and Dylan order task. */
 export default function HW64() {
   const [prep, setPrep] = useState<Record<string, string>>({});
   const [prepChecked, setPrepChecked] = useState(false);
@@ -511,8 +519,7 @@ export default function HW64() {
         <p className="page-kicker">HW64</p>
         <h1>Check and reflect</h1>
         <p className="page-subtitle">
-          Roadmap A1 · Check and reflect 9. Урок 64 ще не відкритий — це лише
-          домашня сторінка.
+          Roadmap A1 · Check and reflect 9, then Audio 9.18 and the conversation order.
         </p>
       </header>
 
@@ -841,6 +848,42 @@ export default function HW64() {
           ))}
         </ul>
       </section>
+
+      <NativeAudioSection
+        section={{
+          type: "custom",
+          id: "hw64-audio-18",
+          kicker: "9D · Audio 9.18",
+          title: "Listen and check",
+          description: "Olivia і Dylan. Перевір порядок.",
+          componentKey: "native-audio",
+          props: {
+            src: AUDIO_SUG(18),
+            trackLabel: "Audio 9.18",
+            title: "Olivia and Dylan",
+            exercise: "3a",
+            transcriptLines: [...suggestionTranscript],
+          },
+        }}
+      />
+      <LineOrderSection
+        section={{
+          type: "custom",
+          id: "hw64-order",
+          kicker: "9D · 3a",
+          title: "Put the conversation in order",
+          description: "Перша репліка вже стоїть. Далі натискай рядки по черзі.",
+          componentKey: "line-order",
+          props: {
+            startId: "g",
+            items: suggestionLines.map((line) => ({
+              id: line.id,
+              text: line.text,
+              order: line.order,
+            })),
+          },
+        }}
+      />
 
       <HomeworkSubmit
         lessonId="64"

@@ -527,6 +527,46 @@ export const lessonRegistry: LessonRegistryEntry[] = [
       return mod.lesson64;
     },
   },
+  {
+    id: "65",
+    number: 65,
+    title: "Cozy Christmas",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 65,
+    status: "published",
+    estimatedMinutes: 55,
+    hasHomework: false,
+    topic: "There is / There are · I like · Christmas",
+    description:
+      "Різдво: ялинка, стіл, подарунки. There is / There are, I like / I don't like, Present Simple.",
+    route: "/lessons/65",
+    legacyRoute: "/lesson-65",
+    load: async () => {
+      const mod = await import("./lessons/lesson-65/lesson");
+      return mod.lesson65;
+    },
+  },
+  {
+    id: "66",
+    number: 66,
+    title: "Goals",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 66,
+    status: "published",
+    estimatedMinutes: 70,
+    hasHomework: false,
+    topic: "would like / love to · collocations",
+    description:
+      "Мрії і бажання: I'd like to / I'd love to, словосполучення start a business, change jobs, і розмова з учителем.",
+    route: "/lessons/66",
+    legacyRoute: "/lesson-66",
+    load: async () => {
+      const mod = await import("./lessons/lesson-66/lesson");
+      return mod.lesson66;
+    },
+  },
 ];
 
 export function getRegistryEntry(
