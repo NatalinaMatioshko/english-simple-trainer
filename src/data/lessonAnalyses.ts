@@ -2360,6 +2360,193 @@ export const lessonAnalyses: LessonAnalysis[] = [
     takeaway:
       "Урок 62 зробив те, чого не вистачало після 61: Петро діставав слова сам і збирав з них речення, включно з цілим діалогом про абонемент. Темп йому підійшов. Лишились не нові теми, а кілька кривих шматків: twice a week, I am done, I want to be, bag не back. Їх вистачить на п'ять хвилин. Далі — урок 63.",
   },
+  {
+    id: "64",
+    title: "Study habits · again",
+    topic: "word order · because · listening · Let's / Shall we",
+    lessonPath: "/lessons/64",
+    lead:
+      "Урок 64 мав багато матеріалу й показав реальне розуміння: Петро правильно пояснив порядок слів у питаннях із be і do, зрозумів зміст діалогу й сам склав How often do you go…?. Але урок був надто швидкий і перевантажений, фінального speaking не було.",
+    covered: [
+      "Review · take an exam · pass/fail · do homework · dictionary · know the answer · can't remember · write on the board",
+      "Речення зі вставними словами · вичитати й зрозуміти",
+      "Порядок слів · why · is · do · because",
+      "Listening 9.14–9.15 · переказ діалогу",
+      "П'ять питань про study habits · опис фото · What can you do…?",
+      "Let's… · Shall we…? · Where/When/What shall we…? · записи 9.16–9.18",
+      "Домашка · впорядкувати речення з аудіо · без окремої speaking-цілі",
+    ],
+    result: [
+      "сам пояснив питання: WH, далі to be, бо це питання, далі subject; для Why do you study English? розклав WH + do + subject + study + English;",
+      "сам склав How often do you go in classroom? — виправити лишилось лише in → to;",
+      "переказав діалог про Pierre та Ezma: подорожі, фільми, навчання через гру, в клас не ходить, бо зайнятий;",
+      "розрізняє I went there last week і I was there;",
+      "згадав do homework, go to the library, take an exam, pass an exam, use a dictionary; домашку не робив і одразу сказав I didn't.",
+    ],
+    resultHeading: "Що вже є після уроку 64",
+    strengths: [
+      {
+        title: "Порядок слів у питаннях",
+        tone: "ok",
+        quote: "WH + do + subject + study + English.",
+        text: "Найсильніша частина уроку. Він сам пояснив: питання починається з WH, далі to be, бо це питання, далі subject. Для Why do you study English? розклав WH + do + subject + study + English. Порівняно з уроком 48, де він часто плутав порядок, це справжній прогрес.",
+      },
+      {
+        title: "Своє питання",
+        tone: "ok",
+        quote: "How often do you go in classroom?",
+        text: "Структура How often + do + subject + verb уже правильна. Виправити треба було лише прийменник: to the classroom, не in classroom.",
+      },
+      {
+        title: "Зміст слухання",
+        tone: "ok",
+        text: "Він переказав діалог про Pierre та Ezma: Ezma любить подорожі й користується англійською, Pierre хоче дивитися фільми, вчиться через гру і в клас не ходить, бо дуже зайнятий. Переказ прозвучав українською, хоча питання було what did you get from the dialogue?",
+      },
+      {
+        title: "Минулий час і словник",
+        tone: "ok",
+        quote: "I was there. I didn't.",
+        text: "На «я був там» сказав I was there і відділив це від I went there last week. Зі словника дістав do homework, go to the library, take an exam, pass an exam, use a dictionary. Домашку не робив і сказав це одразу: I didn't.",
+      },
+    ],
+    gaps: [
+      {
+        title: "Артиклі і готові шматки",
+        tone: "warn",
+        text: "Слово є, але артикль або прийменник відпадає. Can't remember краще не розбирати, а дати одним chunk: Sorry, I can't remember the word.",
+        pairHead: { left: "Сказав", right: "Модель" },
+        pairs: [
+          { left: "Take ex / Date of ex", right: "take an exam / the date of the exam" },
+          { left: "Fail on exam", right: "fail an exam" },
+          { left: "Don't remember word", right: "Sorry, I can't remember the word" },
+          { left: "Now answer", right: "know the answer" },
+          { left: "I can relax in living room", right: "I can relax in the living room" },
+          { left: "Because it is my house", right: "Because it is near my house" },
+        ],
+      },
+      {
+        title: "Опис фото",
+        tone: "warn",
+        text: "Для картинки потрібен Present Continuous. See і watch він змішав. У фразі про їжу випали підмет і модальне дієслово, бо місце не було назване.",
+        pairHead: { left: "Сказав", right: "Модель" },
+        pairs: [
+          { left: "People sit on restaurant", right: "People are sitting in a restaurant." },
+          { left: "I can see a watch", right: "I can watch a film." },
+          { left: "In restaurant eaty food", right: "I can eat tasty food in the restaurant." },
+        ],
+      },
+      {
+        title: "Питання за ключовим словом",
+        tone: "warn",
+        text: "Like він сприйняв як be, а do змішав із питанням про причину. Where і When шукав за словом, а не за тим, що треба запитати.",
+        pairHead: { left: "Сказав", right: "Модель" },
+        pairs: [
+          { left: "What do you like that game?", right: "Why do you like that game? / Do you like that game?" },
+          { left: "Where do you go to class? … When do you go…?", right: "Do you go to a class?" },
+        ],
+      },
+      {
+        title: "Let's / Shall we",
+        tone: "warn",
+        text: "Він назвав їх shell і пояснив Let's як речення з двома дієсловами. Після Let's стоїть дієслово без to, і цього він не побачив. «Я нічого не зрозумів» тут означає, що він не зловив вашу англійську, а не вирок темі. Фразу про те, що зробили більше ніж один урок, сказали ви.",
+      },
+      {
+        title: "Говоріння без фіналу",
+        tone: "tip",
+        text: "Приблизно 25–30% уроку — його голос, і це короткі відповіді. Решта — читання, слухання, розбір і виправлення. Для цього уроку так можна, але до цілі «70% speaking» далеко. П'ять питань про study habits були лише стартом: він склав приблизно три. Цілих 5–6 речень про те, як він вчить англійську, не було. Важко також вставити пропущене слово в діалог без підказки.",
+      },
+    ],
+    corrections: [
+      {
+        title: "Shall — два шаблони, без суперечностей",
+        tone: "warn",
+        text: "На уроці прозвучало кілька різних формул: «Let's go — це напрямок», «to go — це напрямок», «Shall we go something?». Для цього рівня достатньо двох фраз. Після Let's і Shall we дієслово без to. Тег Let's go, shall we? тут допустимий, але вводити його додатково не потрібно.",
+        pairHead: { left: "Фраза", right: "Що це" },
+        pairs: [
+          { left: "Let's go to the cinema.", right: "пропозиція" },
+          { left: "Shall we go to the cinema?", right: "те саме питанням" },
+        ],
+      },
+      {
+        title: "Can't remember і don't remember",
+        tone: "warn",
+        text: "Пояснення було плутаним. Обидва варіанти правильні. Can't remember підкреслює, що не вдається пригадати саме зараз. Йому достатньо одного chunk: Sorry, I can't remember the word.",
+      },
+      {
+        title: "Фрази, які він може повторити за вами",
+        tone: "warn",
+        text: "Він повторює те, що чує від вас. На уроці прозвучало Did you got it?, a study habit і do you just have two days off per week in a week?",
+        pairHead: { left: "Прозвучало", right: "Краще" },
+        pairs: [
+          { left: "Did you got it?", right: "Did you get it?" },
+          { left: "a study habit", right: "study habits" },
+          { left: "two days off per week in a week", right: "two days off a week" },
+        ],
+      },
+    ],
+    teacherGood: [
+      "Схема «WH-слово → допоміжне дієслово → підмет → основне дієслово» спрацювала: він сам застосував її в Why do you study English?",
+      "Кілька разів відсилали до сенсу речення: «що вона знає?», «хто тут головний?». Він знаходив відповідь сам.",
+      "Because показали як нове речення зі своїм підметом і дієсловом, і його відповіді це підтвердили.",
+      "Інтонація з піднесенням і німі літери (answer, know) були вчасними.",
+      "Коли він не пам'ятав слово, давали контекст, а не готову відповідь.",
+    ],
+    teacherImprove: [
+      "За один урок було забагато: словник, речення, WH, because, listening 14–15, speaking, Let's / Shall we, listening 16–18 і домашка. Краще було зупинитись після порядку слів і because, а suggestions лишити на наступний.",
+      "Shall пояснити двома фразами і зупинитись. Не змішувати «напрямок» і Shall we go something?",
+      "Can't remember не розбирати довго. Один chunk: Sorry, I can't remember the word.",
+      "Стежити за своїми фразами: Did you get it? · study habits · two days off a week.",
+      "П'ять питань про study habits довести до 5–6 його речень про те, як він вчить англійську.",
+      "Коли він каже «я нічого не зрозумів», він не зловив вашу англійську. Повторити ту саму думку простіше, не лишати репліку.",
+      "Звук не був спільний, довелось перемикати демонстрацію, були перебої зі світлом. Це не помилка пояснення, але ритм рветься. Після такої паузи — коротка зупинка, щоб повернути фокус.",
+    ],
+    nextGoal: "Одна ціль: Why do you study English? How do you study?",
+    nextGrammar: [
+      "Why + do/does + subject + verb.",
+      "I study English because…",
+      "Let's go to the cinema. · Shall we go to the cinema?",
+      "Sorry, I can't remember the word.",
+    ],
+    nextFlow: [
+      {
+        time: "5′",
+        title: "Шість–вісім фраз",
+        text: "Проговорити вголос: take an exam, pass an exam, fail an exam, do homework, can't remember the word, use a dictionary.",
+      },
+      {
+        time: "10′",
+        title: "Питання з why",
+        text: "Ще раз схема: Why + do/does + subject + verb. Чотири речення на переклад з української.",
+      },
+      {
+        time: "10′",
+        title: "Because",
+        text: "Три власні відповіді: I study English because….",
+      },
+      {
+        time: "15′",
+        title: "Speaking",
+        text: "Він розповідає про себе: чому вчить, як вчить, як часто, де. Ви ставите уточнювальні питання.",
+      },
+      {
+        time: "10′",
+        title: "Let's і Shall we",
+        text: "Лише два шаблони і один міні-діалог: він пропонує, ви відповідаєте Great idea або Sorry, I don't like it.",
+      },
+      {
+        time: "5′",
+        title: "Підсумок",
+        text: "Ще раз коротка розповідь про своє навчання. Три виправлення, не більше.",
+      },
+    ],
+    homework: [
+      "Те, що вже задано: впорядкувати репліки з аудіо 9.18, Olivia і Dylan. Це стоїть на HW64.",
+      "Нову письмову купу не додавати. 5–6 речень про своє навчання мають прозвучати на наступному уроці, не вдома.",
+    ],
+    takeawayHeading: "Підсумок",
+    takeaway:
+      "Урок 64 показав, що порядок слів у питаннях уже його: він сам розклав Why do you study English? і зібрав How often do you go…?. Слухання він зрозумів. Не вистачило фіналу — цілої розповіді про те, як він вчить англійську — і зупинки на shall. Наступного разу одна ціль: Why do you study English? How do you study?",
+  },
 ];
 
 export function getLessonAnalysis(id: string): LessonAnalysis | undefined {
