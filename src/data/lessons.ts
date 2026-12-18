@@ -375,6 +375,8 @@ export const lessonCovers: Record<string, string> = {
   "62": "/images/lesson61/at-the-gym-labels.jpg",
   "63": "/images/lesson63/picture-a.png",
   "64": "/images/lesson63/picture-f.png",
+  "65": "/images/lesson65/cozy.jpg",
+  "66": "/images/lesson66/photo-c.png",
   "58": "/images/lesson58/photo-b.png",
   extra: "/images/everyday-actions.png",
   review: "/images/at-work.webp",

@@ -57,10 +57,11 @@ export const lesson64: Lesson = {
   route: "/lessons/64",
   legacyRoute: "/lesson-64",
   prevLessonPath: "/lessons/63",
-  nextLessonPath: "/lessons",
+  nextLessonPath: "/lessons/65",
   navLinks: [
     { label: "← Back to lessons", path: "/lessons" },
     { label: "← Lesson 63", path: "/lessons/63", ghost: true },
+    { label: "Lesson 65 →", path: "/lessons/65", ghost: true },
   ],
   flow: [
     { href: "#l64-intro", label: "Goal" },

@@ -93,9 +93,9 @@ const completedPath: StageSummary[] = [
 const nextLessonsSummary: StageSummary[] = [
   {
     range: "Lessons 65–66",
-    title: "Plans and invitations",
+    title: "Christmas and goals",
     summary:
-      "be going to for plans and the year, then invitations: Would you like to…? and Yes, I’d love to / Sorry, I can’t.",
+      "Lesson 65 is Cozy Christmas: There is / There are, I like, and a short dialogue. Lesson 66 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
   },
 ];
 
@@ -904,25 +904,27 @@ const roadmapLessons: Lesson[] = [
   },
   {
     id: 65,
-    title: "My plans",
-    grammar: "be going to questions",
-    vocabulary: "seasons · time expressions for the year",
-    speaking: "Ask and answer about plans for the year",
-    listening: "Linking words · plan dialogues",
+    title: "Cozy Christmas",
+    grammar: "There is / There are · I like / I don't like · I usually",
+    vocabulary: "tree, lights, gingerbread, present, cozy, snowy",
+    speaking: "Describe your Christmas home, table, and wishlist",
+    listening: "Read a short A1 dialogue with your teacher",
     review: "Study habits · again (L64)",
     category: "general",
     status: "next",
+    route: "/lessons/65",
   },
   {
     id: 66,
-    title: "English in action · Invitations",
-    grammar: "Would you like to…? · Yes, I’d love to / Sorry, I can’t",
-    vocabulary: "invitation phrases",
-    speaking: "Make and respond to invitations with your teacher",
-    listening: "Invitation dialogues",
-    review: "My plans (L65); course wrap-up speaking",
-    category: "people",
+    title: "Goals",
+    grammar: "would like / love to",
+    vocabulary: "collocations: start a business, change jobs, make friends",
+    speaking: "Ask your teacher about dreams and wishes",
+    listening: "Audio 10.1–10.5 · ten goals · two interviews",
+    review: "Cozy Christmas (L65)",
+    category: "general",
     status: "next",
+    route: "/lessons/66",
   },
 ];
 
