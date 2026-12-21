@@ -45,8 +45,8 @@ export default function RoadmapPage() {
             />
           </h1>
           <p className="page-subtitle">
-            A simple learning hub. Live lessons now go through Study habits ·
-            again (Lesson 64): flashcards, why / because, and suggestions.
+            A simple learning hub. Live lessons now go through Goals
+            (Lesson 67). Lessons 65 and 66 are Christmas and New Year.
           </p>
         </div>
         <FaceButton />

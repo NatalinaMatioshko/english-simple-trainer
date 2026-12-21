@@ -1,363 +1,138 @@
-/** Lesson 66 · Roadmap A1 Unit 10A Goals. One student + one teacher. */
+/** Lesson 66 · Happy New Year. One student + one teacher. Photos: Pexels, free to use. */
 
-export const AUDIO66 = (track: number) =>
-  `${import.meta.env.BASE_URL}sounds/Unit_10/RM_A1_SB_U10_R${track}.mp3`;
-
-const IMG66 = (file: string) =>
+const IMG = (file: string) =>
   `${import.meta.env.BASE_URL}images/lesson66/${file}`;
 
-/** Photos A–E from Unit 10A. */
-export const goalPhotos = [
+export const warmPhotos = [
   {
-    id: "A",
-    file: "photo-a.png",
-    src: IMG66("photo-a.png"),
-    alt: "Two men shaking hands in a café",
-    caption: "A",
-    speaker: "3 Matthew",
+    id: "fireworks",
+    src: IMG("fireworks.jpg"),
+    alt: "Gold and white fireworks in a dark sky",
+    caption: "Fireworks",
   },
   {
-    id: "B",
-    file: "photo-b.png",
-    src: IMG66("photo-b.png"),
-    alt: "A woman playing tennis",
-    caption: "B",
-    speaker: "6 Maria",
+    id: "party",
+    src: IMG("crowd.jpg"),
+    alt: "A crowd watching fireworks over a city at night",
+    caption: "A New Year party",
   },
   {
-    id: "C",
-    file: "photo-c.png",
-    src: IMG66("photo-c.png"),
-    alt: "A woman with a backpack looking at mountains and a lake",
-    caption: "C",
-    speaker: "9 Stella",
-  },
-  {
-    id: "D",
-    file: "photo-d.png",
-    src: IMG66("photo-d.png"),
-    alt: "A man reading a book at a café table",
-    caption: "D",
-    speaker: "2 Andy",
-  },
-  {
-    id: "E",
-    file: "photo-e.png",
-    src: IMG66("photo-e.png"),
-    alt: "A woman holding an OPEN sign in a shop window",
-    caption: "E",
-    speaker: "1 Natalie",
+    id: "eve",
+    src: IMG("eve.jpg"),
+    alt: "A wooden calendar showing 31 December, with fruit and green branches",
+    caption: "31 December",
   },
 ] as const;
 
-/** Unit 10 Recording 1 · ten speakers, book order. */
-export const goalsListenTranscript = [
-  "Natalie: I'd like to start a business. I like making clothes and I'd love to open a shop and sell them to people.",
-  "Andy: I love reading, so I'd like to join a club and talk to people about books. My friends don't like reading!",
-  "Matthew: I moved to a new city last month, so I'd like to make some new friends. I love talking to friends!",
-  "Lars: I'd love to change jobs. My job is very difficult, and my manager is never happy. I don't like working there.",
-  "Denise: My office is far from our flat. I leave home at 7 in the morning and arrive home at 9 in the evening. I'd like to spend more time with my family, because I never see them from Monday to Friday.",
-  "Maria: I always eat unhealthy food and I never exercise. I'd like to try a new sport and get healthy.",
-  "Brad: We'd love to have children, but our flat is very small, so we're going to buy a house.",
-  "Justine: Our new flat is very small, so we need to sell some things. Maybe our old books?",
-  "Stella: I hate living in the city. I'd love to build a house near a lake and walk in the mountains every day!",
-  "Hilal: I live in a small village and I hate it. There isn't a cinema and there are no restaurants. I'd love to move to a big city.",
+export const nightCards = [
+  { file: "fireworks.jpg", alt: "Fireworks in the night sky", back: "fireworks" },
+  { file: "clock.jpg", alt: "A woman holding a small clock", back: "clock" },
+  { file: "eve.jpg", alt: "A calendar that says 31 December", back: "New Year's Eve" },
 ] as const;
 
-/** 2a · only five of the ten speakers are in the photos. */
-export const speakerOptions = [
-  "1 Natalie",
-  "2 Andy",
-  "3 Matthew",
-  "6 Maria",
-  "9 Stella",
+export const partyCards = [
+  { file: "toast.jpg", alt: "Two people toasting with glasses at a party", back: "party" },
+  { file: "calendar.jpg", alt: "A January calendar with a bottle and glasses", back: "calendar" },
+  { file: "crowd.jpg", alt: "People watching fireworks together", back: "Happy New Year" },
 ] as const;
 
-/** 2b · the words after the highlighted verb. */
-export const goalGaps = [
-  {
-    id: "g1",
-    before: "Natalie: I'd like to start",
-    after: ". I like making clothes and I'd love to open a shop and sell them to people.",
-    answers: ["a business", "business"],
-  },
-  {
-    id: "g2",
-    before: "Andy: I love reading, so I'd like to join",
-    after: "and talk to people about books. My friends don't like reading!",
-    answers: ["a club", "club"],
-  },
-  {
-    id: "g3",
-    before: "Matthew: I moved to a new city last month, so I'd like to make some",
-    after: ". I love talking to friends!",
-    answers: ["new friends", "friends"],
-  },
-  {
-    id: "g4",
-    before: "Lars: I'd love to change",
-    after: ". My job is very difficult, and my manager is never happy. I don't like working there.",
-    answers: ["jobs"],
-  },
-  {
-    id: "g5",
-    before: "Denise: I'd like to spend more time with",
-    after: ", because I never see them from Monday to Friday!",
-    answers: ["my family", "family"],
-  },
-  {
-    id: "g6",
-    before: "Maria: I'd like to try a new",
-    after: "and get healthy.",
-    answers: ["sport"],
-  },
-  {
-    id: "g7",
-    before: "Brad: We'd love to have",
-    after: ", but our flat is very small, so we're going to buy a house.",
-    answers: ["children"],
-  },
-  {
-    id: "g8",
-    before: "Justine: Our new flat is very small, so we need to sell",
-    after: ". Maybe our old books?",
-    answers: ["some things", "things"],
-  },
-  {
-    id: "g9",
-    before: "Stella: I'd love to build",
-    after: "near a lake and walk in the mountains every day!",
-    answers: ["a house", "house"],
-  },
-  {
-    id: "g10",
-    before: "Hilal: I'd love to move to",
-    after: ".",
-    answers: ["a big city", "the city", "big city"],
-  },
-] as const;
+export function photoCard(card: { file: string; alt: string; back: string }) {
+  return {
+    src: IMG(card.file),
+    alt: card.alt,
+    back: card.back,
+    speak: card.back,
+  };
+}
 
-/** Unit 10 Recording 2 · listen and repeat. */
-export const phraseRepeatTranscript = [
-  "start a business",
-  "join a club",
-  "make new friends",
-  "change jobs",
-  "spend more time with my family",
-  "try a new sport",
-  "have children",
-  "sell some things",
-  "build a house",
-  "move to a big city",
-] as const;
+export const grammarChips = ["want", "to", "usually", "There", "are"] as const;
 
-export const collocationVerbs = [
-  "build",
-  "change",
-  "have",
-  "join",
-  "make",
-  "move",
-  "sell",
-  "spend",
-  "start",
-  "try",
-] as const;
-
-/** 3a · same verbs, new phrases. */
-export const newPhraseGaps = [
-  { id: "c1", before: "1", after: "my small car for a big car", answers: ["change"] },
-  { id: "c2", before: "2", after: "something different", answers: ["try"] },
-  { id: "c3", before: "3", after: "friends with someone at work", answers: ["make"] },
-  { id: "c4", before: "4", after: "some books on the internet", answers: ["sell"] },
-  { id: "c5", before: "5", after: "a sports team", answers: ["join"] },
-  { id: "c6", before: "6", after: "time with my parents", answers: ["spend"] },
-  { id: "c7", before: "7", after: "a son or a daughter", answers: ["have"] },
-  { id: "c8", before: "8", after: "a small company", answers: ["start"] },
-  { id: "c9", before: "9", after: "to a small village", answers: ["move"] },
-  { id: "c10", before: "10", after: "a desk for my bedroom", answers: ["build"] },
-] as const;
-
-/** Unit 10 Recording 3. */
-export const newPhraseTranscript = [
-  "change my small car for a big car",
-  "try something different",
-  "make friends with someone at work",
-  "sell some books on the internet",
-  "join a sports team",
-  "spend time with my parents",
-  "have a son or a daughter",
-  "start a small company",
-  "move to a small village",
-  "build a desk for my bedroom",
-] as const;
-
-/** 5 · grammar box, teacher's book order. */
 export const grammarGaps = [
-  { id: "gr1", before: "+ ", after: "like to start a business.",     answers: ["I'd", "I would", "I 'd"] },
-  { id: "gr2", before: "I would / I'd like", after: "start a business.", answers: ["to"] },
-  { id: "gr3", before: "− ", after: "love to change jobs.", answers: ["I'd", "I would", "I 'd"] },
-  { id: "gr4", before: "I would / I'd love", after: "change jobs.", answers: ["to"] },
-  { id: "gr5", before: "? ", after: "like to go to a cold place.", answers: ["I wouldn't", "I would not"] },
-  { id: "gr6", before: "I wouldn't like", after: "go to a cold place.", answers: ["to"] },
-  { id: "gr7", before: "", after: "you like to have more money?", answers: ["Would"] },
-  { id: "gr8", before: "Would you like", after: "have more money?", answers: ["to"] },
-  { id: "gr9", before: "What", after: "you like to do?", answers: ["would"] },
-  { id: "gr10", before: "What would you like", after: "do?", answers: ["to"] },
-  { id: "gr11", before: "When", after: "you like to start your business?", answers: ["would"] },
-  { id: "gr12", before: "When would you like", after: "start your business?", answers: ["to"] },
+  { id: "g1", before: "I", after: "to travel next year.", answers: ["want"] },
+  { id: "g2", before: "I want", after: "learn English.", answers: ["to"] },
+  { id: "g3", before: "On New Year's Eve I", after: "see my family.", answers: ["usually"] },
+  { id: "g4", before: "", after: "are fireworks at midnight.", answers: ["There"] },
+  { id: "g5", before: "There", after: "fireworks at midnight.", answers: ["are"] },
 ] as const;
 
-/** 6a · Unit 10 Recording 4. Heard sentence is the answer. */
-export const hearChoice = [
+export const modelSentences = [
   {
-    id: "h1",
-    prompt: "1",
-    options: ["I like being a nurse.", "I'd like to be a nurse."],
-    answer: "I like being a nurse.",
+    scramble: "New / Happy / Year!",
+    parts: ["Happy", "New", "Year!"],
+    answer: "Happy New Year!",
   },
   {
-    id: "h2",
-    prompt: "2",
-    options: [
-      "What would you like to do at the weekend?",
-      "What do you like doing at the weekend?",
-    ],
-    answer: "What would you like to do at the weekend?",
+    scramble: "want / I / to / travel / next / year.",
+    parts: ["I", "want", "to", "travel", "next", "year."],
+    answer: "I want to travel next year.",
   },
   {
-    id: "h3",
-    prompt: "3",
-    options: ["We love living in the city.", "We'd love to live in the city."],
-    answer: "We'd love to live in the city.",
+    scramble: "usually / I / see / my / family.",
+    parts: ["I", "usually", "see", "my", "family."],
+    answer: "I usually see my family.",
   },
   {
-    id: "h4",
-    prompt: "4",
-    options: ["I'd like to live near the sea.", "I like living near the sea."],
-    answer: "I like living near the sea.",
+    scramble: "are / There / fireworks / at / midnight.",
+    parts: ["There", "are", "fireworks", "at", "midnight."],
+    answer: "There are fireworks at midnight.",
   },
 ] as const;
 
-export const hearTranscript = [
-  "I like being a nurse.",
-  "What would you like to do at the weekend?",
-  "We'd love to live in the city.",
-  "I like living near the sea.",
-] as const;
-
-/** 7 · choose the correct alternative, then listen. */
-export const interviewChoices = [
+export const vocabCheck = [
   {
-    id: "i1",
-    prompt: "Interviewer: What ___ you like to do in the future?",
-    options: ["do", "would"],
-    answer: "would",
+    id: "q1",
+    prompt: "What do people watch at midnight?",
+    options: ["fireworks", "a Christmas tree"],
+    answer: "fireworks",
   },
   {
-    id: "i2",
-    prompt: "Wayne: ___ to start a business.",
-    options: ["I love", "I'd like"],
-    answer: "I'd like",
-  },
-  {
-    id: "i3",
-    prompt: "Wayne: I ___ cooking, so I'd love to have a restaurant.",
-    options: ["love", "'d love"],
-    answer: "love",
-  },
-  {
-    id: "i4",
-    prompt: "Wayne: so I'd love ___ a restaurant.",
-    options: ["to have", "having"],
-    answer: "to have",
-  },
-  {
-    id: "i5",
-    prompt: "Interviewer: What food ___ you like to make at your restaurant?",
-    options: ["would", "are"],
-    answer: "would",
-  },
-  {
-    id: "i6",
-    prompt: "Wayne: I would like to ___ Italian food.",
-    options: ["make", "making"],
-    answer: "make",
-  },
-  {
-    id: "i7",
-    prompt: "Wayne: My family is from Italy, so ___ Italian food.",
-    options: ["I'd love", "I love"],
-    answer: "I love",
-  },
-  {
-    id: "i8",
-    prompt: "Interviewer: What would you like ___ in the future?",
-    options: ["to do", "do"],
-    answer: "to do",
-  },
-  {
-    id: "i9",
-    prompt: "Vanessa: ___ travelling, so I'd like to travel around the world.",
-    options: ["I love", "I'd love"],
-    answer: "I love",
-  },
-  {
-    id: "i10",
-    prompt: "Vanessa: so ___ to travel around the world for six months.",
-    options: ["I'd like", "I'd like to"],
-    answer: "I'd like",
-  },
-  {
-    id: "i11",
-    prompt: "Interviewer: Where ___ like to go?",
-    options: ["would you", "I would you"],
-    answer: "would you",
-  },
-  {
-    id: "i12",
-    prompt: "Vanessa: I'd like ___ to lots of countries!",
-    options: ["to go", "go"],
-    answer: "to go",
-  },
-  {
-    id: "i13",
-    prompt: "Vanessa: But ___ eating Chinese food,",
-    options: ["I love", "I'd love"],
-    answer: "I love",
-  },
-  {
-    id: "i14",
-    prompt: "Vanessa: so I'd like ___ to China.",
-    options: ["to go", "go"],
-    answer: "to go",
+    id: "q2",
+    prompt: "What do you say on 1 January?",
+    options: ["Happy New Year!", "Merry Christmas!"],
+    answer: "Happy New Year!",
   },
 ] as const;
 
-/** Unit 10 Recording 5 · the completed interviews. */
-export const interviewTranscript = [
-  "Interviewer: What would you like to do in the future?",
-  "Wayne: I'd like to start a business. I love cooking, so I'd love to have a restaurant.",
-  "Interviewer: What food would you like to make at your restaurant?",
-  "Wayne: I would like to make Italian food. My family is from Italy, so I love Italian food.",
-  "Interviewer: What would you like to do in the future?",
-  "Vanessa: I love travelling, so I'd like to travel around the world for six months.",
-  "Interviewer: Where would you like to go?",
-  "Vanessa: I'd like to go to lots of countries! But I love eating Chinese food, so I'd like to go to China.",
+export const dialogueLines = [
+  "Anna: Happy New Year!",
+  "Ben: Happy New Year! How was your holiday?",
+  "Anna: It was good. I was with my family.",
+  "Ben: What did you do on New Year's Eve?",
+  "Anna: We had a party. There were fireworks at midnight.",
+  "Ben: What do you want next year?",
+  "Anna: I want to travel. What about you?",
+  "Ben: I want to learn English and play more sport.",
 ] as const;
 
-export const trueForYouStems = [
-  "sing and dance on TV",
-  "have more brothers and sisters",
-  "play video games after class",
-  "be a doctor",
-  "travel around the world by boat",
-  "learn another language",
-] as const;
-
-export const prepareQuestions = [
-  "start a business?",
-  "travel around the world?",
-  "write a book?",
-  "learn to dance?",
+export const dialogueQuestions = [
+  {
+    id: "d1",
+    prompt: "Who was Anna with?",
+    options: ["Her family.", "Her teacher."],
+    answer: "Her family.",
+  },
+  {
+    id: "d2",
+    prompt: "What did Anna do on New Year's Eve?",
+    options: ["She had a party.", "She was at school."],
+    answer: "She had a party.",
+  },
+  {
+    id: "d3",
+    prompt: "What was there at midnight?",
+    options: ["Fireworks.", "Snow."],
+    answer: "Fireworks.",
+  },
+  {
+    id: "d4",
+    prompt: "What does Anna want next year?",
+    options: ["She wants to travel.", "She wants a new job."],
+    answer: "She wants to travel.",
+  },
+  {
+    id: "d5",
+    prompt: "What does Ben want?",
+    options: ["To learn English and play more sport.", "To buy a house."],
+    answer: "To learn English and play more sport.",
+  },
 ] as const;

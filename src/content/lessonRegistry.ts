@@ -550,21 +550,41 @@ export const lessonRegistry: LessonRegistryEntry[] = [
   {
     id: "66",
     number: 66,
-    title: "Goals",
+    title: "Happy New Year",
     level: "A1",
     moduleId: "a1-present",
     order: 66,
+    status: "published",
+    estimatedMinutes: 50,
+    hasHomework: false,
+    topic: "New Year · I want to · next year",
+    description:
+      "Новий рік: свято, північ, бажання на наступний рік. I want to, I usually, There are.",
+    route: "/lessons/66",
+    legacyRoute: "/lesson-66",
+    load: async () => {
+      const mod = await import("./lessons/lesson-66/lesson");
+      return mod.lesson66;
+    },
+  },
+  {
+    id: "67",
+    number: 67,
+    title: "Goals",
+    level: "A1",
+    moduleId: "a1-present",
+    order: 67,
     status: "published",
     estimatedMinutes: 70,
     hasHomework: false,
     topic: "would like / love to · collocations",
     description:
       "Мрії і бажання: I'd like to / I'd love to, словосполучення start a business, change jobs, і розмова з учителем.",
-    route: "/lessons/66",
-    legacyRoute: "/lesson-66",
+    route: "/lessons/67",
+    legacyRoute: "/lesson-67",
     load: async () => {
-      const mod = await import("./lessons/lesson-66/lesson");
-      return mod.lesson66;
+      const mod = await import("./lessons/lesson-67/lesson");
+      return mod.lesson67;
     },
   },
 ];

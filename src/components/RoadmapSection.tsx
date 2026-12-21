@@ -92,10 +92,10 @@ const completedPath: StageSummary[] = [
 
 const nextLessonsSummary: StageSummary[] = [
   {
-    range: "Lessons 65–66",
-    title: "Christmas and goals",
+    range: "Lessons 65–67",
+    title: "Christmas, New Year, and goals",
     summary:
-      "Lesson 65 is Cozy Christmas: There is / There are, I like, and a short dialogue. Lesson 66 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
+      "Lesson 65 is Cozy Christmas. Lesson 66 is Happy New Year: I want to, next year, and a short dialogue. Lesson 67 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
   },
 ];
 
@@ -916,15 +916,27 @@ const roadmapLessons: Lesson[] = [
   },
   {
     id: 66,
+    title: "Happy New Year",
+    grammar: "I want to · I usually · There are",
+    vocabulary: "fireworks, clock, party, calendar, Happy New Year",
+    speaking: "Talk about New Year's Eve and wishes for next year",
+    listening: "Read a short A1 dialogue with your teacher",
+    review: "Cozy Christmas (L65)",
+    category: "general",
+    status: "next",
+    route: "/lessons/66",
+  },
+  {
+    id: 67,
     title: "Goals",
     grammar: "would like / love to",
     vocabulary: "collocations: start a business, change jobs, make friends",
     speaking: "Ask your teacher about dreams and wishes",
     listening: "Audio 10.1–10.5 · ten goals · two interviews",
-    review: "Cozy Christmas (L65)",
+    review: "Happy New Year (L66)",
     category: "general",
     status: "next",
-    route: "/lessons/66",
+    route: "/lessons/67",
   },
 ];
 
@@ -1096,7 +1108,7 @@ export default function RoadmapSection() {
     <section className="roadmap-layout">
       <aside className="roadmap-sidebar panel">
         <p className="page-kicker">Learning path</p>
-        <h2>Roadmap for Lessons 1–66</h2>
+        <h2>Roadmap for Lessons 1–67</h2>
         <p className="roadmap-lead">
           The course moves from self-introduction and <strong>to be</strong> to
           daily routines, town English, have got, time and the week, a first
@@ -1165,11 +1177,11 @@ export default function RoadmapSection() {
           <section className="roadmap-block">
             <div className="roadmap-block-head">
               <p className="roadmap-mini-label">Full timeline</p>
-              <h3>Lessons 1–66</h3>
+              <h3>Lessons 1–67</h3>
               <p>
-                Interactive lessons are live through Study habits · again
-                (Lesson 64): flashcards, sentences, why / because, and
-                suggestions. Lessons 65–66 are planned next.
+                Interactive lessons are live through Goals (Lesson 67).
+                Lessons 65 and 66 are Christmas and New Year. Lesson 67 is
+                Goals: I'd like to / I'd love to.
               </p>
             </div>
 
