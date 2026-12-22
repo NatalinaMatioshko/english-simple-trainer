@@ -44,6 +44,14 @@ export function subscribeStudentVocab(
           ...(typeof data.ownerName === "string" && data.ownerName
             ? { ownerName: data.ownerName }
             : {}),
+          ...(typeof data.ownerUid === "string" && data.ownerUid
+            ? { ownerUid: data.ownerUid }
+            : {}),
+          ...(typeof data.ownerEmail === "string" && data.ownerEmail
+            ? { ownerEmail: data.ownerEmail }
+            : typeof data.email === "string" && data.email
+              ? { ownerEmail: data.email }
+              : {}),
         };
       });
       onChange(words.filter((w) => w.en && w.ua));

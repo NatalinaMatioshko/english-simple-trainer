@@ -128,8 +128,237 @@
   font-size: 0.78rem;
 }
 
+.dash-analysis-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.45rem;
+}
+
+.dash-analysis-list a {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-bg, transparent);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.dash-analysis-list a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.dash-progress-list {
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dash-progress-card {
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-bg, transparent);
+}
+
+.dash-progress-card h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.dash-progress-email {
+  margin: 0 0 0.7rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.dash-progress-facts {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dash-progress-facts div {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.dash-progress-facts dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.dash-progress-facts dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
 @media (max-width: 1024px) {
   .dash-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .dash-analysis-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash--student {
+  gap: 1rem;
+  container-type: inline-size;
+  container-name: student-cabinet;
+}
+
+.student-cubes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.student-cube {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 1.05rem 1.1rem 1.15rem;
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.student-cube h1,
+.student-cube h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.student-cube h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+.student-cube h2 {
+  font-size: 1.12rem;
+}
+
+.student-cube--welcome {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 16%, var(--color-surface-2)),
+      var(--color-surface-2) 58%
+    );
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+}
+
+.student-cube--welcome p {
+  margin: 0.55rem 0 0;
+  color: var(--color-text-muted);
+}
+
+.student-cube-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  margin-top: 0.15rem;
+}
+
+.student-cube .dash-card-copy,
+.student-cube .dash-empty {
+  max-width: none;
+}
+
+.student-cube .dash-card-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.student-cube .action-btn {
+  min-height: 2.4rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.student-cubes--actions {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.student-cube--action {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface-2));
+  border-color: color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.student-cube--action:hover,
+.student-cube--action:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  outline: none;
+}
+
+@container student-cabinet (max-width: 859px) {
+  .student-cubes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-cubes--actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container student-cabinet (max-width: 559px) {
+  .student-cubes {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .student-cubes--actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-cube--action {
+    transition: none;
+  }
+
+  .student-cube--action:hover,
+  .student-cube--action:focus-visible {
+    transform: none;
   }
 }

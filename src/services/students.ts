@@ -1,4 +1,4 @@
-import { doc, getDoc } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query } from "firebase/firestore";
 import { db } from "../firebase";
 import type { StudentProfile } from "../types/student";
 
@@ -34,4 +34,17 @@ export async function fetchStudentProfile(
   const snap = await getDoc(doc(db, COLLECTION, uid));
   if (!snap.exists()) return null;
   return parseStudentProfile(uid, snap.data() as Record<string, unknown>);
+}
+
+export async function fetchStudentProfiles(): Promise<StudentProfile[]> {
+  const snap = await getDocs(query(collection(db, COLLECTION)));
+  return snap.docs
+    .map((docSnap) =>
+      parseStudentProfile(docSnap.id, docSnap.data() as Record<string, unknown>),
+    )
+    .filter((item): item is StudentProfile => item !== null)
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name, "uk") || a.uid.localeCompare(b.uid),
+    );
 }
