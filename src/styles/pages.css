@@ -725,3 +725,26 @@
   color: var(--color-text);
   font-size: 1rem;
 }
+
+.lesson-schedule h2 {
+  margin: 0 0 0.85rem;
+}
+
+.lesson-schedule-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.lesson-schedule-line {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-text);
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
