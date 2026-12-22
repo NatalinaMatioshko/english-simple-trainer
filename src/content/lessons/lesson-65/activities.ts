@@ -69,8 +69,8 @@ export const grammarGaps = [
   { id: "g3", before: "There", after: "candles on the table.", answers: ["are"] },
   { id: "g4", before: "I", after: "mulled wine.", answers: ["like"] },
   { id: "g5", before: "I", after: "cold weather.", answers: ["don't like", "do not like"] },
-  { id: "g6", before: "I", after: "celebrate with my family.", answers: ["usually"] },
-  { id: "g7", before: "I", after: "presents to my friends.", answers: ["give"] },
+  { id: "g6", before: "I", after: "stay at home.", answers: ["usually"] },
+  { id: "g7", before: "I", after: "a present.", answers: ["give"] },
 ] as const;
 
 export const grammarChips = ["is", "are", "like", "don't like", "usually", "give"] as const;
@@ -97,14 +97,14 @@ export const modelSentences = [
     answer: "I don't like cold weather.",
   },
   {
-    scramble: "usually / I / celebrate / with / my / family.",
-    parts: ["I", "usually", "celebrate", "with", "my", "family."],
-    answer: "I usually celebrate with my family.",
+    scramble: "usually / I / stay / at / home.",
+    parts: ["I", "usually", "stay", "at", "home."],
+    answer: "I usually stay at home.",
   },
   {
-    scramble: "give / I / presents / to / my / friends.",
-    parts: ["I", "give", "presents", "to", "my", "friends."],
-    answer: "I give presents to my friends.",
+    scramble: "give / I / a / present.",
+    parts: ["I", "give", "a", "present."],
+    answer: "I give a present.",
   },
 ] as const;
 
@@ -124,32 +124,32 @@ export const vocabCheck = [
 ] as const;
 
 export const dialogueLines = [
-  "Mia: Merry Christmas! How are you?",
-  "Leo: Happy Holidays! I'm good, thank you. Are you with your family?",
-  "Mia: Yes, we are at home. It's very snowy and cozy here. What about you?",
-  "Leo: We have a tree, lights, and good food.",
-  "Mia: What is on your table?",
+  "Mia: Hello! How are you?",
+  "Leo: I'm good, thank you.",
+  "Mia: Look at this picture. There is a big tree. There are lights on the tree.",
+  "Leo: Yes, and there is a star. It is snowy outside.",
+  "Mia: What is on the table?",
   "Leo: There is turkey and gingerbread. There are candles too.",
-  "Mia: I like gingerbread. I don't like cold weather, but I love Christmas.",
-  "Leo: I usually celebrate with my family. I give presents to my friends.",
+  "Mia: I like gingerbread. I don't like cold weather.",
+  "Leo: I usually stay at home. I like a cozy room.",
 ] as const;
 
 export const dialogueQuestions = [
   {
     id: "d1",
-    prompt: "Where is Mia?",
-    options: ["At home.", "At school."],
-    answer: "At home.",
+    prompt: "What is on the tree?",
+    options: ["Lights and a star.", "Turkey and candles."],
+    answer: "Lights and a star.",
   },
   {
     id: "d2",
-    prompt: "What is the weather like at Mia's home?",
-    options: ["Snowy and cozy.", "Hot and sunny."],
-    answer: "Snowy and cozy.",
+    prompt: "What is the weather like outside?",
+    options: ["Snowy.", "Hot and sunny."],
+    answer: "Snowy.",
   },
   {
     id: "d3",
-    prompt: "What is on Leo's table?",
+    prompt: "What is on the table?",
     options: ["Turkey, gingerbread, and candles.", "A sleigh and a wishlist."],
     answer: "Turkey, gingerbread, and candles.",
   },
@@ -161,8 +161,8 @@ export const dialogueQuestions = [
   },
   {
     id: "d5",
-    prompt: "Who does Leo give presents to?",
-    options: ["His friends.", "His teacher."],
-    answer: "His friends.",
+    prompt: "What does Leo like?",
+    options: ["A cozy room.", "Cold weather."],
+    answer: "A cozy room.",
   },
 ] as const;
