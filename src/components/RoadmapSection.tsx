@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { canAccessLesson } from "../utils/lessonAccess";
 import "../styles/roadmap.css";
 
 type Lesson = {
@@ -988,15 +990,24 @@ function centerCardInScroller(container: HTMLElement, card: HTMLElement) {
 }
 
 export default function RoadmapSection() {
+  const { access } = useAuth();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const [progress, setProgress] = useState(0);
+  const visibleLessons = useMemo(
+    () =>
+      roadmapLessons.filter((lesson) =>
+        canAccessLesson(String(lesson.id), access),
+      ),
+    [access],
+  );
 
   const currentLesson = useMemo(
     () =>
-      roadmapLessons.find((lesson) => lesson.status === "current") ??
+      visibleLessons.find((lesson) => lesson.status === "current") ??
+      visibleLessons.at(-1) ??
       roadmapLessons[0],
-    [],
+    [visibleLessons],
   );
 
   useEffect(() => {
@@ -1186,7 +1197,7 @@ export default function RoadmapSection() {
             </div>
 
             <div className="roadmap-track">
-              {roadmapLessons.map((lesson, index) => {
+              {visibleLessons.map((lesson, index) => {
                 const isCurrent = lesson.status === "current";
 
                 return (

@@ -8,8 +8,9 @@ export async function saveHomeworkAnswer(payload: HomeworkAnswerInput) {
   const studentName = payload.studentName.trim();
   const writing = payload.writing.trim();
   const lessonId = payload.lessonId.trim();
+  const ownerUid = payload.ownerUid.trim();
 
-  if (!studentName || !writing || !lessonId) {
+  if (!studentName || !writing || !lessonId || !ownerUid) {
     throw new Error("Missing required homework fields.");
   }
 
@@ -17,6 +18,7 @@ export async function saveHomeworkAnswer(payload: HomeworkAnswerInput) {
     studentName,
     lessonId,
     writing,
+    ownerUid,
     testDone: Boolean(payload.testDone),
     quizDone: Boolean(payload.quizDone),
     ...(typeof payload.quizScore === "number"

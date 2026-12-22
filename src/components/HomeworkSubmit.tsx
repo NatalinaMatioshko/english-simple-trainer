@@ -1,18 +1,9 @@
 import { useEffect, useState } from "react";
 import { LoginRequiredNote } from "./auth/LoginRequiredNote";
+import { StudentAccessNotice } from "./auth/StudentAccessNotice";
 import { useAuth } from "../context/AuthContext";
 import { saveHomeworkAnswer } from "../services/homeworkAnswers";
 import "../styles/homeworkSubmit.css";
-
-const STUDENT_NAME_KEY = "hw-student-name";
-
-function readSavedName(): string {
-  try {
-    return localStorage.getItem(STUDENT_NAME_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
 
 type Props = {
   lessonId: string;
@@ -51,8 +42,8 @@ export function HomeworkSubmit({
   emptyMessage = "Напиши текст у полі вище (хоча б кілька речень), потім надішли.",
   compact = false,
 }: Props) {
-  const { user, loading } = useAuth();
-  const [studentName, setStudentName] = useState(readSavedName);
+  const { user, loading, displayName, canSubmitWork } = useAuth();
+  const [studentName, setStudentName] = useState(displayName);
   const [testDone, setTestDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -62,12 +53,20 @@ export function HomeworkSubmit({
     setSuccess("");
   }, [writing]);
 
+  useEffect(() => {
+    if (displayName) setStudentName(displayName);
+  }, [displayName]);
+
   const handleSubmit = async () => {
     setError("");
     setSuccess("");
 
     if (!user) {
       setError("Увійди, щоб надіслати домашнє завдання.");
+      return;
+    }
+    if (!canSubmitWork) {
+      setError("Немає доступу, щоб надіслати домашнє завдання.");
       return;
     }
 
@@ -84,11 +83,6 @@ export function HomeworkSubmit({
       setError(emptyMessage);
       return;
     }
-    try {
-      localStorage.setItem(STUDENT_NAME_KEY, name);
-    } catch {
-      /* ignore quota / private mode */
-    }
 
     try {
       setSaving(true);
@@ -96,6 +90,7 @@ export function HomeworkSubmit({
         studentName: name,
         lessonId,
         writing: fullWriting,
+        ownerUid: user.uid,
         testDone: showListeningCheck ? testDone : false,
         quizDone,
         quizScore,
@@ -124,6 +119,8 @@ export function HomeworkSubmit({
           className="hw-submit__err"
           message="Увійди, щоб надіслати домашнє завдання."
         />
+      ) : !canSubmitWork ? (
+        <StudentAccessNotice />
       ) : (
         <>
           <label className="hw-submit__field">

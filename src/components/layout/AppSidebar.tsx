@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { appNavItems, isAppNavActive } from "../../utils/appNav";
+import { appNavItems, isAppNavActive, visibleNavItems } from "../../utils/appNav";
+import { canUseStudentTools } from "../../utils/lessonAccess";
 import { AppNavIcon } from "./AppNavIcon";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -15,8 +16,9 @@ export function AppSidebar({
   onCollapse: () => void;
   inertWhenClosed?: boolean;
 }) {
-  const { user, loading, displayName, isTeacher, logOut } = useAuth();
+  const { user, loading, displayName, isTeacher, logOut, access } = useAuth();
   const hidden = inertWhenClosed && !open;
+  const navItems = visibleNavItems(appNavItems, canUseStudentTools(access));
 
   return (
     <aside
@@ -29,7 +31,7 @@ export function AppSidebar({
       <p className="app-sidebar-heading">Меню</p>
 
       <nav className="app-sidebar-nav">
-        {appNavItems.map((item) => {
+        {navItems.map((item) => {
           const active = isAppNavActive(pathname, item.to);
           return (
             <Link
