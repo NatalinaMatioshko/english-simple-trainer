@@ -95,7 +95,7 @@ const nextLessonsSummary: StageSummary[] = [
     range: "Lessons 65–67",
     title: "Christmas, New Year, and goals",
     summary:
-      "Lesson 65 is Cozy Christmas. Lesson 66 is Happy New Year: I want to, next year, and a short dialogue. Lesson 67 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
+      "Lesson 65 is Cozy Christmas. Lesson 66 compares Christmas and New Year and practises plans with going to and want to. Lesson 67 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
   },
 ];
 
@@ -907,7 +907,7 @@ const roadmapLessons: Lesson[] = [
     title: "Cozy Christmas",
     grammar: "There is / There are · I like / I don't like · I usually",
     vocabulary: "tree, lights, gingerbread, present, cozy, snowy",
-    speaking: "Describe your Christmas home, table, and wishlist",
+    speaking: "Describe the photos, food you like, and a wishlist",
     listening: "Read a short A1 dialogue with your teacher",
     review: "Study habits · again (L64)",
     category: "general",
@@ -916,10 +916,10 @@ const roadmapLessons: Lesson[] = [
   },
   {
     id: 66,
-    title: "Happy New Year",
-    grammar: "I want to · I usually · There are",
-    vocabulary: "fireworks, clock, party, calendar, Happy New Year",
-    speaking: "Talk about New Year's Eve and wishes for next year",
+    title: "Christmas and New Year plans",
+    grammar: "I usually · I'm going to · I want to",
+    vocabulary: "New Year's Eve, midnight, fireworks, champagne, make a wish",
+    speaking: "Compare the two holidays and say three goals for next year",
     listening: "Read a short A1 dialogue with your teacher",
     review: "Cozy Christmas (L65)",
     category: "general",
@@ -933,7 +933,7 @@ const roadmapLessons: Lesson[] = [
     vocabulary: "collocations: start a business, change jobs, make friends",
     speaking: "Ask your teacher about dreams and wishes",
     listening: "Audio 10.1–10.5 · ten goals · two interviews",
-    review: "Happy New Year (L66)",
+    review: "Christmas and New Year plans (L66)",
     category: "general",
     status: "next",
     route: "/lessons/67",

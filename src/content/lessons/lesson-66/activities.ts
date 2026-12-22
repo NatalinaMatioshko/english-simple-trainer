@@ -1,39 +1,40 @@
-/** Lesson 66 · Happy New Year. One student + one teacher. Photos: Pexels, free to use. */
+/** Lesson 66 · Christmas and New Year plans. One student + one teacher. Photos: Pexels. */
 
 const IMG = (file: string) =>
   `${import.meta.env.BASE_URL}images/lesson66/${file}`;
 
-export const warmPhotos = [
-  {
-    id: "fireworks",
-    src: IMG("fireworks.jpg"),
-    alt: "Gold and white fireworks in a dark sky",
-    caption: "Fireworks",
-  },
-  {
-    id: "party",
-    src: IMG("crowd.jpg"),
-    alt: "A crowd watching fireworks over a city at night",
-    caption: "A New Year party",
-  },
-  {
-    id: "eve",
-    src: IMG("eve.jpg"),
-    alt: "A wooden calendar showing 31 December, with fruit and green branches",
-    caption: "31 December",
-  },
+/** Words from Lesson 65. Ukrainian on the front, English on the back. */
+export const christmasFlashcards = [
+  { front: "різдвяна ялинка", back: "Christmas tree" },
+  { front: "гірлянди", back: "lights" },
+  { front: "зірка", back: "star" },
+  { front: "свічка", back: "candle" },
+  { front: "ялинкова прикраса", back: "ornament" },
+  { front: "сніжинка", back: "snowflake" },
+  { front: "імбирне печиво", back: "gingerbread" },
+  { front: "глінтвейн", back: "mulled wine" },
+  { front: "індичка", back: "turkey" },
+  { front: "подарунок", back: "present" },
+  { front: "Санта-Клаус", back: "Santa Claus" },
+  { front: "сани", back: "sleigh" },
+  { front: "список бажань", back: "wishlist" },
+  { front: "затишний", back: "cozy" },
+  { front: "сніжний", back: "snowy" },
+  { front: "Веселого Різдва", back: "Merry Christmas" },
+  { front: "щасливих свят", back: "Happy Holidays" },
 ] as const;
 
 export const nightCards = [
-  { file: "fireworks.jpg", alt: "Fireworks in the night sky", back: "fireworks" },
-  { file: "clock.jpg", alt: "A woman holding a small clock", back: "clock" },
   { file: "eve.jpg", alt: "A calendar that says 31 December", back: "New Year's Eve" },
+  { file: "clock.jpg", alt: "A woman holding a clock", back: "midnight" },
+  { file: "fireworks.jpg", alt: "Fireworks in the night sky", back: "fireworks" },
+  { file: "toast.jpg", alt: "Two people toasting with glasses", back: "champagne" },
 ] as const;
 
-export const partyCards = [
-  { file: "toast.jpg", alt: "Two people toasting with glasses at a party", back: "party" },
-  { file: "calendar.jpg", alt: "A January calendar with a bottle and glasses", back: "calendar" },
-  { file: "crowd.jpg", alt: "People watching fireworks together", back: "Happy New Year" },
+export const planCards = [
+  { file: "crowd.jpg", alt: "A crowd at a night celebration", back: "party" },
+  { file: "calendar.jpg", alt: "A January calendar", back: "goal" },
+  { file: "toast.jpg", alt: "Two people toasting with glasses", back: "celebrate" },
 ] as const;
 
 export function photoCard(card: { file: string; alt: string; back: string }) {
@@ -45,94 +46,105 @@ export function photoCard(card: { file: string; alt: string; back: string }) {
   };
 }
 
-export const grammarChips = ["want", "to", "usually", "There", "are"] as const;
+export const vocabCheck = [
+  {
+    id: "q1",
+    prompt: "When is New Year's Eve?",
+    options: ["December 31st.", "January 1st."],
+    answer: "December 31st.",
+  },
+  {
+    id: "q2",
+    prompt: "When do you say Happy New Year?",
+    options: ["At midnight.", "In the morning."],
+    answer: "At midnight.",
+  },
+] as const;
+
+export const grammarChips = ["usually", "going", "to", "want"] as const;
 
 export const grammarGaps = [
-  { id: "g1", before: "I", after: "to travel next year.", answers: ["want"] },
-  { id: "g2", before: "I want", after: "learn English.", answers: ["to"] },
-  { id: "g3", before: "On New Year's Eve I", after: "see my family.", answers: ["usually"] },
-  { id: "g4", before: "", after: "are fireworks at midnight.", answers: ["There"] },
-  { id: "g5", before: "There", after: "fireworks at midnight.", answers: ["are"] },
+  {
+    id: "g1",
+    before: "On New Year's Eve, I",
+    after: "stay at home.",
+    answers: ["usually"],
+  },
+  {
+    id: "g2",
+    before: "I am",
+    after: "to cook salad.",
+    answers: ["going"],
+  },
+  {
+    id: "g3",
+    before: "I am going",
+    after: "learn English.",
+    answers: ["to"],
+  },
+  {
+    id: "g4",
+    before: "Next year, I",
+    after: "to travel.",
+    answers: ["want"],
+  },
 ] as const;
 
 export const modelSentences = [
   {
-    scramble: "New / Happy / Year!",
-    parts: ["Happy", "New", "Year!"],
-    answer: "Happy New Year!",
+    scramble: "usually / I / stay / at / home.",
+    parts: ["I", "usually", "stay", "at", "home."],
+    answer: "I usually stay at home.",
   },
   {
-    scramble: "want / I / to / travel / next / year.",
-    parts: ["I", "want", "to", "travel", "next", "year."],
-    answer: "I want to travel next year.",
+    scramble: "going / I / am / to / cook / salad.",
+    parts: ["I", "am", "going", "to", "cook", "salad."],
+    answer: "I am going to cook salad.",
   },
   {
-    scramble: "usually / I / see / my / family.",
-    parts: ["I", "usually", "see", "my", "family."],
-    answer: "I usually see my family.",
+    scramble: "want / I / to / learn / English.",
+    parts: ["I", "want", "to", "learn", "English."],
+    answer: "I want to learn English.",
   },
   {
-    scramble: "are / There / fireworks / at / midnight.",
-    parts: ["There", "are", "fireworks", "at", "midnight."],
-    answer: "There are fireworks at midnight.",
-  },
-] as const;
-
-export const vocabCheck = [
-  {
-    id: "q1",
-    prompt: "What do people watch at midnight?",
-    options: ["fireworks", "a Christmas tree"],
-    answer: "fireworks",
-  },
-  {
-    id: "q2",
-    prompt: "What do you say on 1 January?",
-    options: ["Happy New Year!", "Merry Christmas!"],
-    answer: "Happy New Year!",
+    scramble: "year, / Next / I / want / to / travel.",
+    parts: ["Next", "year,", "I", "want", "to", "travel."],
+    answer: "Next year, I want to travel.",
   },
 ] as const;
 
 export const dialogueLines = [
-  "Anna: Happy New Year!",
-  "Ben: Happy New Year! How was your holiday?",
-  "Anna: It was good. I was with my family.",
-  "Ben: What did you do on New Year's Eve?",
-  "Anna: We had a party. There were fireworks at midnight.",
-  "Ben: What do you want next year?",
-  "Anna: I want to travel. What about you?",
-  "Ben: I want to learn English and play more sport.",
+  "Anna: Hello! How are you?",
+  "Ben: I'm good, thank you.",
+  "Anna: It is almost midnight. There are fireworks soon.",
+  "Ben: Yes. I want to make a wish at midnight.",
+  "Anna: Nice! What do you want next year?",
+  "Ben: Next year, I want to learn English. I wish you peace, health, and a great year!",
 ] as const;
 
 export const dialogueQuestions = [
   {
     id: "d1",
-    prompt: "Who was Anna with?",
-    options: ["Her family.", "Her teacher."],
-    answer: "Her family.",
+    prompt: "When is it in the dialogue?",
+    options: ["Almost midnight.", "Christmas morning."],
+    answer: "Almost midnight.",
   },
   {
     id: "d2",
-    prompt: "What did Anna do on New Year's Eve?",
-    options: ["She had a party.", "She was at school."],
-    answer: "She had a party.",
-  },
-  {
-    id: "d3",
-    prompt: "What was there at midnight?",
-    options: ["Fireworks.", "Snow."],
+    prompt: "What is soon?",
+    options: ["Fireworks.", "Presents."],
     answer: "Fireworks.",
   },
   {
-    id: "d4",
-    prompt: "What does Anna want next year?",
-    options: ["She wants to travel.", "She wants a new job."],
-    answer: "She wants to travel.",
+    id: "d3",
+    prompt: "What does Ben want to do at midnight?",
+    options: ["Make a wish.", "Cook salad."],
+    answer: "Make a wish.",
   },
   {
-    id: "d5",
-    prompt: "What does Ben want?",
-    options: ["To learn English and play more sport.", "To buy a house."],
-    answer: "To learn English and play more sport.",
+    id: "d4",
+    prompt: "What does Ben wish Anna?",
+    options: ["Peace, health, and a great year.", "A new job."],
+    answer: "Peace, health, and a great year.",
   },
 ] as const;

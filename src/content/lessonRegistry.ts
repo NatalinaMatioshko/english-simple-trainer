@@ -550,16 +550,16 @@ export const lessonRegistry: LessonRegistryEntry[] = [
   {
     id: "66",
     number: 66,
-    title: "Happy New Year",
+    title: "Christmas and New Year plans",
     level: "A1",
     moduleId: "a1-present",
     order: 66,
     status: "published",
-    estimatedMinutes: 50,
+    estimatedMinutes: 55,
     hasHomework: false,
-    topic: "New Year · I want to · next year",
+    topic: "going to · want to · New Year plans",
     description:
-      "Новий рік: свято, північ, бажання на наступний рік. I want to, I usually, There are.",
+      "Порівняти Різдво і Новий рік, розповісти про 31 грудня і три прості цілі на наступний рік.",
     route: "/lessons/66",
     legacyRoute: "/lesson-66",
     load: async () => {
