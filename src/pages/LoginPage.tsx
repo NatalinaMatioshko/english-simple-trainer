@@ -6,14 +6,14 @@ import { useAuth } from "../context/AuthContext";
 import "../styles/pages.css";
 
 export default function LoginPage() {
-  const { user, loading, isTeacher } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!loading && user) {
-      navigate(isTeacher ? "/cabinet" : "/vocab", { replace: true });
+      navigate("/cabinet", { replace: true });
     }
-  }, [loading, user, isTeacher, navigate]);
+  }, [loading, user, navigate]);
 
   if (loading || user) {
     return (
@@ -35,8 +35,8 @@ export default function LoginPage() {
       </header>
       <StudentAuthCard />
       <p style={{ marginTop: "1rem" }}>
-        <Link className="back-link" to="/vocab">
-          ← До словника
+        <Link className="back-link" to="/">
+          ← На головну
         </Link>
       </p>
     </div>

@@ -1,12 +1,16 @@
 import { Link, useLocation } from "react-router-dom";
 import type { CSSProperties } from "react";
-import { isAppNavActive, mobileNavItems } from "../../utils/appNav";
+import { isAppNavActive, mobileNavItems, visibleNavItems } from "../../utils/appNav";
+import { useAuth } from "../../context/AuthContext";
+import { canUseStudentTools } from "../../utils/lessonAccess";
 import { AppNavIcon } from "./AppNavIcon";
 import "../../styles/mobileNav.css";
 
 export function MobileNav() {
   const { pathname } = useLocation();
-  const activeIndex = mobileNavItems.findIndex((item) =>
+  const { access } = useAuth();
+  const items = visibleNavItems(mobileNavItems, canUseStudentTools(access));
+  const activeIndex = items.findIndex((item) =>
     isAppNavActive(pathname, item.to),
   );
   const hasActive = activeIndex >= 0;
@@ -17,12 +21,12 @@ export function MobileNav() {
       aria-label="Мобільна навігація"
       style={
         {
-          "--mobile-nav-count": mobileNavItems.length,
+          "--mobile-nav-count": items.length,
         } as CSSProperties
       }
     >
       <ul className="mobile-nav-list">
-        {mobileNavItems.map((item, index) => {
+        {items.map((item, index) => {
           const active = hasActive && index === activeIndex;
           return (
             <li

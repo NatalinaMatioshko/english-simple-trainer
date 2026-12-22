@@ -27,6 +27,14 @@ export const mobileNavItems: AppNavItem[] = appNavItems.filter(
   (item) => item.id !== "home",
 );
 
+export function visibleNavItems(
+  items: AppNavItem[],
+  canSeeLessons: boolean,
+): AppNavItem[] {
+  if (canSeeLessons) return items;
+  return items.filter((item) => item.id === "roadmap" || item.id === "home");
+}
+
 export function isAppNavActive(pathname: string, to: string): boolean {
   if (to === "/") return pathname === "/";
   if (to === "/cabinet") return pathname === "/cabinet";

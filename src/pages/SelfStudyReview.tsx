@@ -480,7 +480,7 @@ export default function SelfStudyReview() {
 
   const [aboutMeText, setAboutMeText] = useState(() => loadWritingDraft().aboutMe);
   const [familyText, setFamilyText] = useState(() => loadWritingDraft().family);
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, canSubmitWork } = useAuth();
   const [writingSaved, setWritingSaved] = useState(false);
   const [isSavingWriting, setIsSavingWriting] = useState(false);
   const [writingError, setWritingError] = useState("");
@@ -644,6 +644,10 @@ export default function SelfStudyReview() {
 
     if (!user) {
       setWritingError("Увійди, щоб зберегти результат.");
+      return;
+    }
+    if (!canSubmitWork) {
+      setWritingError("Немає доступу, щоб зберегти результат.");
       return;
     }
 

@@ -9,6 +9,7 @@ import {
 } from "../services/teacherInbox";
 import { homeworkByLesson, homeworkHref } from "../data/homeworkList";
 import { lessons } from "../data/lessons";
+import { canAccessLesson } from "../utils/lessonAccess";
 import type { CustomVocabWord } from "../utils/customVocab";
 import "../styles/pages.css";
 import "../styles/dashboard.css";
@@ -262,14 +263,20 @@ function TeacherCabinet({
 }
 
 export default function Home() {
-  const { user, loading, displayName, isTeacher } = useAuth();
+  const { user, loading, displayName, isTeacher, access } = useAuth();
   const [ownWordCount, setOwnWordCount] = useState<number | null>(null);
-  const latestLesson = useMemo(
-    () => [...lessons].reverse().find((lesson) => !lesson.practiceOnly),
-    [],
+  const visibleLessons = useMemo(
+    () => lessons.filter((lesson) => canAccessLesson(lesson.id, access)),
+    [access],
   );
-  const latestHomework = homeworkByLesson[0];
-  const lessonCount = lessons.filter((lesson) => !lesson.practiceOnly).length;
+  const latestLesson = useMemo(
+    () => [...visibleLessons].reverse().find((lesson) => !lesson.practiceOnly),
+    [visibleLessons],
+  );
+  const latestHomework = homeworkByLesson.find((item) =>
+    canAccessLesson(item.id.match(/^(\d+)/)?.[1] ?? item.id, access),
+  );
+  const lessonCount = visibleLessons.filter((lesson) => !lesson.practiceOnly).length;
   const dictionarySize = useMemo(() => courseVocabCount(), []);
 
   useEffect(() => {
@@ -299,7 +306,7 @@ export default function Home() {
         <p>
           {user
             ? "Продовжуй урок, повтори слова або відкрий домашнє — все в одному місці."
-            : "Увійди, щоб зберігати свої слова на платформі. Уроки й тренажер доступні і без входу."}
+            : "Увійди, щоб відкрити свої уроки, домашнє і слова на платформі."}
         </p>
       </section>
 

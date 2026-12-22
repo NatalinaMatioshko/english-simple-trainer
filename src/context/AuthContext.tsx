@@ -20,6 +20,8 @@ import {
   completeGoogleRedirect,
   signInWithGoogleAccount,
 } from "../lib/googleSignIn";
+import { fetchStudentProfile } from "../services/students";
+import type { StudentAccess, StudentProfile } from "../types/student";
 
 const TEACHER_EMAIL = (
   import.meta.env.VITE_TEACHER_EMAIL as string | undefined
@@ -36,6 +38,9 @@ type AuthContextType = {
   loading: boolean;
   isTeacher: boolean;
   displayName: string;
+  student: StudentProfile | null;
+  access: StudentAccess;
+  canSubmitWork: boolean;
   registerWithEmail: (
     name: string,
     email: string,
@@ -105,7 +110,10 @@ export function authErrorMessage(err: unknown): string {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [student, setStudent] = useState<StudentProfile | null>(null);
+  const [profileError, setProfileError] = useState(false);
   const [googleSignInError, setGoogleSignInError] = useState<unknown>(null);
 
   useEffect(() => {
@@ -118,7 +126,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sawAuth = true;
       setUser(next);
       if (next) setGoogleSignInError(null);
-      if (redirectSettled) setLoading(false);
+      if (redirectSettled) setAuthLoading(false);
     });
 
     // Phones return here after Google. Wait for that result before showing
@@ -129,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .finally(() => {
         redirectSettled = true;
-        if (alive && sawAuth) setLoading(false);
+        if (alive && sawAuth) setAuthLoading(false);
       });
 
     return () => {
@@ -139,10 +147,59 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const isTeacher = isTeacherEmail(user?.email);
+
+  useEffect(() => {
+    if (authLoading) return;
+
+    if (!user || isTeacher) {
+      setStudent(null);
+      setProfileError(false);
+      setProfileLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setProfileLoading(true);
+    setProfileError(false);
+
+    void fetchStudentProfile(user.uid)
+      .then((profile) => {
+        if (cancelled) return;
+        setStudent(profile);
+      })
+      .catch((err) => {
+        console.error(err);
+        if (cancelled) return;
+        setStudent(null);
+        setProfileError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setProfileLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user, isTeacher]);
+
+  const loading = authLoading || Boolean(user && !isTeacher && profileLoading);
+
+  const access = useMemo<StudentAccess>(() => {
+    if (!user) return { status: "guest" };
+    if (isTeacher) return { status: "teacher" };
+    if (profileError) return { status: "blocked", reason: "error" };
+    if (!student) return { status: "blocked", reason: "missing" };
+    if (!student.isActive) return { status: "blocked", reason: "inactive" };
+    return { status: "active", student };
+  }, [user, isTeacher, profileError, student]);
+
   const displayName =
+    (access.status === "active" && access.student.name) ||
     user?.displayName?.trim() ||
     user?.email?.split("@")[0] ||
     (isTeacher ? "Teacher" : "Student");
+
+  const canSubmitWork = access.status === "teacher" || access.status === "active";
 
   const value = useMemo<AuthContextType>(
     () => ({
@@ -150,6 +207,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       isTeacher,
       displayName,
+      student,
+      access,
+      canSubmitWork,
       registerWithEmail: async (name, email, password) => {
         const cred = await createUserWithEmailAndPassword(
           auth,
@@ -171,7 +231,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       googleSignInError,
       logOut: () => signOut(auth),
     }),
-    [user, loading, isTeacher, displayName, googleSignInError],
+    [
+      user,
+      loading,
+      isTeacher,
+      displayName,
+      student,
+      access,
+      canSubmitWork,
+      googleSignInError,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

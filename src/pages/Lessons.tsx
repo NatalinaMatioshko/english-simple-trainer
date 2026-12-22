@@ -1,19 +1,25 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   lessonCovers,
   lessonCubeLabel,
   lessons,
   type LessonEntry,
 } from "../data/lessons";
+import { canAccessLesson } from "../utils/lessonAccess";
 import { assetUrl } from "../utils/assetUrl";
 import "../styles/pages.css";
 
 export default function Lessons() {
-  const practiceLesson = lessons.find(
+  const { access } = useAuth();
+  const visibleLessons = lessons.filter((lesson) =>
+    canAccessLesson(lesson.id, access),
+  );
+  const practiceLesson = visibleLessons.find(
     (lesson): lesson is Extract<LessonEntry, { practiceOnly: true }> =>
       Boolean(lesson.practiceOnly),
   );
-  const regularLessons = [...lessons.filter((lesson) => !lesson.practiceOnly)].reverse();
+  const regularLessons = [...visibleLessons.filter((lesson) => !lesson.practiceOnly)].reverse();
   const insertAfterIdx = regularLessons.findIndex((l) => l.id === "23");
   const displayLessons =
     practiceLesson && insertAfterIdx !== -1
@@ -26,7 +32,7 @@ export default function Lessons() {
         ? [practiceLesson, ...regularLessons]
         : regularLessons;
 
-  const currentLessonId = [...lessons]
+  const currentLessonId = [...visibleLessons]
     .filter((lesson) => !lesson.practiceOnly && /^\d+$/.test(lesson.id))
     .at(-1)?.id;
 
@@ -39,6 +45,10 @@ export default function Lessons() {
           Обери картку, щоб відкрити урок.
         </p>
       </header>
+
+      {displayLessons.length === 0 ? (
+        <p className="page-subtitle">Поки немає відкритих уроків. Напиши вчителю.</p>
+      ) : null}
 
       <section className="catalog-cubes" aria-label="Lesson cards">
         {displayLessons.map((lesson) => {

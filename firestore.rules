@@ -29,15 +29,28 @@ service cloud.firestore {
       return data[field] is string && data[field].size() <= max;
     }
 
+    function isActiveStudent() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid))
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.isActive == true;
+    }
+
+    match /students/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow list: if isTeacher();
+      allow write: if false;
+    }
+
     match /homeworkAnswers/{id} {
       // Shape written by src/services/homeworkAnswers.ts (quizScore is optional).
-      allow create: if signedIn()
+      allow create: if (isTeacher() || isActiveStudent())
+        && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.keys().hasOnly([
-          'studentName', 'lessonId', 'writing', 'testDone', 'quizDone',
+          'studentName', 'lessonId', 'writing', 'ownerUid', 'testDone', 'quizDone',
           'quizScore', 'createdAt'
         ])
         && request.resource.data.keys().hasAll([
-          'studentName', 'lessonId', 'writing', 'testDone', 'quizDone', 'createdAt'
+          'studentName', 'lessonId', 'writing', 'ownerUid', 'testDone', 'quizDone', 'createdAt'
         ])
         && request.resource.data.studentName is string
         && request.resource.data.studentName.size() >= 2
@@ -54,9 +67,12 @@ service cloud.firestore {
             || (request.resource.data.quizScore is int
                 && request.resource.data.quizScore >= 0
                 && request.resource.data.quizScore <= 1000))
+        && request.resource.data.ownerUid is string
+        && request.resource.data.ownerUid.size() > 0
         && request.resource.data.createdAt == request.time;
 
-      allow read, list: if isTeacher();
+      allow read, list: if isTeacher()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow update: if teacherReviewOnly();
       allow delete: if false;
     }
@@ -65,14 +81,15 @@ service cloud.firestore {
       // Shape written by src/services/writingSubmissions.ts
       // (about-me and self-study always send all ten fields;
       // createdAt is a client ISO string, serverCreatedAt is serverTimestamp()).
-      allow create: if signedIn()
+      allow create: if (isTeacher() || isActiveStudent())
+        && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.keys().hasOnly([
           'name', 'age', 'country', 'city', 'hair', 'eyes',
-          'text', 'createdAt', 'page', 'serverCreatedAt'
+          'text', 'createdAt', 'page', 'ownerUid', 'serverCreatedAt'
         ])
         && request.resource.data.keys().hasAll([
           'name', 'age', 'country', 'city', 'hair', 'eyes',
-          'text', 'createdAt', 'page', 'serverCreatedAt'
+          'text', 'createdAt', 'page', 'ownerUid', 'serverCreatedAt'
         ])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
@@ -87,9 +104,12 @@ service cloud.firestore {
         && strMax(request.resource.data, 'hair', 80)
         && strMax(request.resource.data, 'eyes', 80)
         && strMax(request.resource.data, 'createdAt', 40)
+        && request.resource.data.ownerUid is string
+        && request.resource.data.ownerUid.size() > 0
         && request.resource.data.serverCreatedAt == request.time;
 
-      allow read, list: if isTeacher();
+      allow read, list: if isTeacher()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow update: if teacherReviewOnly();
       allow delete: if false;
     }

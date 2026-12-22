@@ -2,7 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { ThemeToggle } from "./ThemeToggle";
 import { ZoomMeetingLink } from "./ZoomMeetingLink";
-import { appNavItems, getPageContext, isAppNavActive } from "../../utils/appNav";
+import { appNavItems, getPageContext, isAppNavActive, visibleNavItems } from "../../utils/appNav";
+import { canUseStudentTools } from "../../utils/lessonAccess";
 import "../../styles/zoomMeetingLink.css";
 
 export function AppTopbar({
@@ -14,8 +15,11 @@ export function AppTopbar({
 }) {
   const { pathname } = useLocation();
   const { title, crumbs } = getPageContext(pathname);
-  const { user, loading, isTeacher } = useAuth();
-  const topLinks = appNavItems.filter((item) => item.id !== "home");
+  const { user, loading, isTeacher, access } = useAuth();
+  const topLinks = visibleNavItems(
+    appNavItems.filter((item) => item.id !== "home"),
+    canUseStudentTools(access),
+  );
 
   return (
     <>

@@ -44,7 +44,7 @@ const initialForm: FormState = {
 };
 
 export const AboutMePage = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, canSubmitWork } = useAuth();
   const [form, setForm] = useState<FormState>(initialForm);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -178,6 +178,10 @@ export const AboutMePage = () => {
 
     if (!user) {
       setSaveError("Увійди, щоб зберегти текст.");
+      return;
+    }
+    if (!canSubmitWork) {
+      setSaveError("Немає доступу, щоб зберегти текст.");
       return;
     }
 

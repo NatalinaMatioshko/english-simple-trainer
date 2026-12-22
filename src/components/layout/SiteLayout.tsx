@@ -7,6 +7,7 @@ import { AppTopbar } from "./AppTopbar";
 import { LessonOutline } from "./LessonOutline";
 import { MobileNav } from "./MobileNav";
 import { isLessonWorkspacePath } from "../../utils/appNav";
+import { AccessGate } from "../auth/AccessGate";
 import "../../styles/appShell.css";
 
 export function SiteLayout() {
@@ -67,16 +68,18 @@ export function SiteLayout() {
       <div className="app-main">
         <MobileNav />
         <div id="main-content" className="app-content" tabIndex={-1}>
-          {lessonMode ? (
-            <div className="lesson-workspace">
-              <div className="lesson-workspace-main" ref={setLessonMain}>
-                <Outlet />
+          <AccessGate>
+            {lessonMode ? (
+              <div className="lesson-workspace">
+                <div className="lesson-workspace-main" ref={setLessonMain}>
+                  <Outlet />
+                </div>
+                <LessonOutline container={lessonMain} />
               </div>
-              <LessonOutline container={lessonMain} />
-            </div>
-          ) : (
-            <Outlet />
-          )}
+            ) : (
+              <Outlet />
+            )}
+          </AccessGate>
         </div>
       </div>
       <ScrollToTopButton />

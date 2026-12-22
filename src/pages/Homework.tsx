@@ -1,13 +1,24 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import {
   homeworkByLesson,
   homeworkCovers,
   homeworkHref,
 } from "../data/homeworkList";
+import { canAccessLesson } from "../utils/lessonAccess";
 import { assetUrl } from "../utils/assetUrl";
 import "../styles/pages.css";
 
+function homeworkLessonId(id: string): string {
+  return id.match(/^(\d+)/)?.[1] ?? id;
+}
+
 export default function Homework() {
+  const { access } = useAuth();
+  const visibleHomework = homeworkByLesson.filter((lesson) =>
+    canAccessLesson(homeworkLessonId(lesson.id), access),
+  );
+
   return (
     <div className="page-shell">
       <header className="page-hero panel">
@@ -19,7 +30,7 @@ export default function Homework() {
       </header>
 
       <section className="catalog-cubes" aria-label="Homework cards">
-        {homeworkByLesson.map((lesson) => {
+        {visibleHomework.map((lesson) => {
           const cover = homeworkCovers[lesson.id];
           return (
             <Link
