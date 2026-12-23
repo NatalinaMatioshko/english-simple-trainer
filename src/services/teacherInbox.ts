@@ -8,6 +8,11 @@ export type TeacherInboxItem = {
   meta: string;
   reviewed: boolean;
   sortMs: number;
+  studentName: string;
+  ownerUid: string;
+  ownerEmail: string;
+  lessonId: string;
+  quizScore: number | null;
 };
 
 export type TeacherInboxSummary = {
@@ -38,6 +43,14 @@ function formatMs(ms: number): string | null {
   return new Date(ms).toLocaleString();
 }
 
+function readOwnerEmail(data: Record<string, unknown>): string {
+  for (const key of ["ownerEmail", "studentEmail", "email", "userEmail"]) {
+    const value = data[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
 export async function fetchTeacherInbox(): Promise<TeacherInboxSummary> {
   const items: TeacherInboxItem[] = [];
   let homeworkDenied = false;
@@ -49,15 +62,29 @@ export async function fetchTeacherInbox(): Promise<TeacherInboxSummary> {
       const d = docSnap.data();
       const sortMs = timestampToMs(d.createdAt);
       const lessonId = String(d.lessonId ?? "");
+      const studentName = String(d.studentName || "Учень").trim() || "Учень";
+      const quizScore =
+        typeof d.quizScore === "number" && Number.isFinite(d.quizScore)
+          ? d.quizScore
+          : null;
       items.push({
         key: `hw-${docSnap.id}`,
         source: "homework",
-        title: `${d.studentName || "Учень"} — HW ${lessonId || "?"}`,
-        meta: [formatMs(sortMs), d.quizDone ? "quiz done" : null]
+        title: `${studentName} — HW ${lessonId || "?"}`,
+        meta: [
+          formatMs(sortMs),
+          d.quizDone ? "quiz done" : null,
+          quizScore !== null ? `бал ${quizScore}` : null,
+        ]
           .filter(Boolean)
           .join(" · "),
         reviewed: Boolean(d.reviewed),
         sortMs,
+        studentName,
+        ownerUid: String(d.ownerUid ?? "").trim(),
+        ownerEmail: readOwnerEmail(d as Record<string, unknown>),
+        lessonId,
+        quizScore,
       });
     }
   } catch {
@@ -78,13 +105,19 @@ export async function fetchTeacherInbox(): Promise<TeacherInboxSummary> {
           : d.page === "about-me"
             ? "About me"
             : "Writing";
+      const studentName = String(d.name || "Учень").trim() || "Учень";
       items.push({
         key: `wr-${docSnap.id}`,
         source: "writing",
-        title: `${d.name || "Учень"} — ${page}`,
+        title: `${studentName} — ${page}`,
         meta: formatMs(sortMs) ?? "",
         reviewed: Boolean(d.reviewed),
         sortMs,
+        studentName,
+        ownerUid: String(d.ownerUid ?? "").trim(),
+        ownerEmail: readOwnerEmail(d as Record<string, unknown>),
+        lessonId: String(d.page ?? "").trim(),
+        quizScore: null,
       });
     }
   } catch {

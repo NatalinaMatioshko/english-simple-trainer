@@ -8,6 +8,8 @@ export type CustomVocabWord = {
   ua: string;
   example?: string;
   ownerName?: string;
+  ownerUid?: string;
+  ownerEmail?: string;
 };
 
 function isCustomVocabWord(value: unknown): value is CustomVocabWord {

@@ -1,18 +1,23 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // ⚠️ BEFORE PUBLISHING THESE RULES: replace TEACHER_EMAIL_PLACEHOLDER@example.com
-    // with the real teacher email (the same value as VITE_TEACHER_EMAIL, lowercase).
-    // With the placeholder left in, nobody is the teacher: reading and reviewing
-    // submissions will be denied.
-    function isTeacher() {
-      return signedIn()
-        && request.auth.token.email == 'TEACHER_EMAIL_PLACEHOLDER@example.com'
-        && request.auth.token.email_verified == true;
-    }
 
     function signedIn() {
       return request.auth != null;
+    }
+
+    // Same email as VITE_TEACHER_EMAIL, lowercase. Google sign-in must be verified.
+    function isTeacher() {
+      return signedIn()
+        && request.auth.token.email == 'plutosnika@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isActiveStudent() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid))
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.isActive == true;
     }
 
     // Teacher may only flip the review flag; reviewedAt must be serverTimestamp().
@@ -29,18 +34,16 @@ service cloud.firestore {
       return data[field] is string && data[field].size() <= max;
     }
 
-    function isActiveStudent() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/students/$(request.auth.uid))
-        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.isActive == true;
-    }
-
+    // --- 1. Student cards (students) ---
+    // Students read only their own card (needed even when isActive is false).
+    // Teacher can read every card. Writes stay in the Firebase Console for now.
     match /students/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isTeacher());
       allow list: if isTeacher();
       allow write: if false;
     }
 
+    // --- 2. Homework (homeworkAnswers) ---
     match /homeworkAnswers/{id} {
       // Shape written by src/services/homeworkAnswers.ts (quizScore is optional).
       allow create: if (isTeacher() || isActiveStudent())
@@ -77,6 +80,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // --- 3. Writing submissions (writingSubmissions) ---
     match /writingSubmissions/{id} {
       // Shape written by src/services/writingSubmissions.ts
       // (about-me and self-study always send all ten fields;
@@ -114,6 +118,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // --- 4. Personal vocab (studentVocab) ---
     match /studentVocab/{id} {
       allow create: if (isTeacher() || isActiveStudent())
         && request.resource.data.ownerUid == request.auth.uid
