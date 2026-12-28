@@ -1,13 +1,18 @@
 import type { Lesson } from "../../../types/lesson";
 import {
+  amberlyFlashcards,
+  cartoonFlashcards,
   christmasFlashcards,
+  christmasPosters,
   dialogueLines,
   dialogueQuestions,
+  flashCard,
   grammarChips,
   grammarGaps,
   modelSentences,
   nightCards,
   photoCard,
+  pinkFlashcards,
   planCards,
   vocabCheck,
 } from "./activities";
@@ -39,21 +44,29 @@ export const lesson66: Lesson = {
   flow: [
     { href: "#l66-intro", label: "Goal" },
     { href: "#l66-cards", label: "1 Cards" },
+    { href: "#l66-photos", label: "1 Photos" },
+    { href: "#l66-cartoon", label: "1 Pictures" },
+    { href: "#l66-pink", label: "1 More" },
+    { href: "#l66-posters", label: "1 Posters" },
     { href: "#l66-warm", label: "1 Revision" },
-    { href: "#l66-night", label: "2 New Year" },
-    { href: "#l66-plans", label: "2 Plans" },
-    { href: "#l66-check", label: "2 Check" },
-    { href: "#l66-models", label: "3 Models" },
-    { href: "#l66-order", label: "3 Build" },
-    { href: "#l66-gaps", label: "3 Gaps" },
-    { href: "#l66-compare", label: "4 Compare" },
-    { href: "#l66-eve", label: "4 Eve" },
-    { href: "#l66-goals", label: "4 Goals" },
-    { href: "#l66-read", label: "5 Read" },
-    { href: "#l66-quiz", label: "5 Check" },
-    { href: "#l66-role", label: "5 Call" },
-    { href: "#l66-wrap", label: "6 Wrap-up" },
-    { href: "#l66-write", label: "6 Write" },
+    { href: "#l66-video", label: "2 Video" },
+    { href: "#l66-video-order", label: "2 Order" },
+    { href: "#l66-video-quiz", label: "2 Check" },
+    { href: "#l66-video-speak", label: "2 Speak" },
+    { href: "#l66-night", label: "3 New Year" },
+    { href: "#l66-plans", label: "3 Plans" },
+    { href: "#l66-check", label: "3 Check" },
+    { href: "#l66-models", label: "4 Models" },
+    { href: "#l66-order", label: "4 Build" },
+    { href: "#l66-gaps", label: "4 Gaps" },
+    { href: "#l66-compare", label: "5 Compare" },
+    { href: "#l66-eve", label: "5 Eve" },
+    { href: "#l66-goals", label: "5 Goals" },
+    { href: "#l66-read", label: "6 Read" },
+    { href: "#l66-quiz", label: "6 Check" },
+    { href: "#l66-role", label: "6 Call" },
+    { href: "#l66-wrap", label: "7 Wrap-up" },
+    { href: "#l66-write", label: "7 Write" },
   ],
   sections: [
     {
@@ -86,6 +99,53 @@ export const lesson66: Lesson = {
       },
     },
     {
+      type: "custom",
+      id: "l66-photos",
+      kicker: "1 · Revision",
+      title: "Christmas photos",
+      description: "Спочатку фото. Натисни і скажи слово англійською. Під карткою — українською.",
+      componentKey: "image-vocab-flip",
+      props: { cards: amberlyFlashcards.map(flashCard) },
+    },
+    {
+      type: "custom",
+      id: "l66-cartoon",
+      kicker: "1 · Revision",
+      title: "Christmas pictures",
+      description: "Спочатку картинка. Натисни і скажи слово англійською. Під карткою — українською.",
+      componentKey: "image-vocab-flip",
+      props: { cards: cartoonFlashcards.map(flashCard) },
+    },
+    {
+      type: "custom",
+      id: "l66-pink",
+      kicker: "1 · Revision",
+      title: "More Christmas pictures",
+      description: "Ще картинки. Натисни і скажи слово англійською. Під карткою — українською.",
+      componentKey: "image-vocab-flip",
+      props: { cards: pinkFlashcards.map(flashCard) },
+    },
+    {
+      type: "custom",
+      id: "l66-posters",
+      kicker: "1 · Revision",
+      title: "Christmas posters",
+      description: "Повні картинки зі словами. Натисни, щоб збільшити.",
+      componentKey: "photo-gallery",
+      props: {
+        fit: "contain",
+        wideGrid: true,
+        images: christmasPosters.map((poster) => ({
+          id: poster.id,
+          src: poster.src,
+          alt: poster.alt,
+          caption: poster.caption,
+          fit: "contain" as const,
+          wide: true,
+        })),
+      },
+    },
+    {
       type: "speakingPrompt",
       id: "l66-warm",
       kicker: "1 · Revision",
@@ -107,8 +167,95 @@ export const lesson66: Lesson = {
     },
     {
       type: "custom",
+      id: "l66-video",
+      kicker: "2 · Video",
+      title: "Anna’s Christmas day",
+      description:
+        "Подивись і послухай. У відео шість картинок. Запам’ятай порядок: що Анна робить спочатку.",
+      componentKey: "youtube-video",
+      props: {
+        videoId: "Pl_8Etas8AA",
+        iframeTitle: "Christmas Daily Routine Listening Activity",
+      },
+    },
+    {
+      type: "custom",
+      id: "l66-video-order",
+      kicker: "2 · Video",
+      title: "Number the pictures",
+      description:
+        "Шість картинок з відео. Постав дії в порядку історії. Подарунки зранку в картинках немає.",
+      componentKey: "line-order",
+      props: {
+        items: [
+          { id: "carols", text: "Picture: sing Christmas carols", order: 3 },
+          { id: "shop", text: "Picture: go shopping", order: 4 },
+          { id: "skate", text: "Picture: ice skate", order: 2 },
+          { id: "chocolate", text: "Picture: drink hot chocolate", order: 1 },
+          { id: "snowman", text: "Picture: make a snowman", order: 5 },
+          { id: "film", text: "Picture: watch a Christmas film", order: 6 },
+        ],
+      },
+    },
+    {
+      type: "multipleChoiceGroup",
+      id: "l66-video-quiz",
+      kicker: "2 · Video",
+      title: "Check Anna’s day",
+      description: "Послухай ще раз, якщо треба. Обери відповідь.",
+      choiceMode: "ab",
+      items: [
+        {
+          id: "v1",
+          prompt: "What does Anna put on her hot chocolate?",
+          options: ["Marshmallows.", "A carrot."],
+          correctAnswer: "Marshmallows.",
+        },
+        {
+          id: "v2",
+          prompt: "What is Anna’s favorite song?",
+          options: ["Jingle Bells.", "Happy New Year."],
+          correctAnswer: "Jingle Bells.",
+        },
+        {
+          id: "v3",
+          prompt: "What does Anna usually buy?",
+          options: ["A hat or a scarf.", "A snowman."],
+          correctAnswer: "A hat or a scarf.",
+        },
+        {
+          id: "v4",
+          prompt: "What does the snowman have?",
+          options: ["A carrot nose and a plastic hat.", "Lights and a star."],
+          correctAnswer: "A carrot nose and a plastic hat.",
+        },
+      ],
+    },
+    {
+      type: "speakingPrompt",
+      id: "l66-video-speak",
+      kicker: "2 · Video",
+      title: "Anna’s day",
+      description: "Спочатку про Анну. Потім, якщо хочеш, про свій звичайний зимовий день.",
+      prompts: [
+        "What does Anna do in the morning?",
+        "What does Anna do in the afternoon?",
+        "What does Anna do in the evening?",
+        "If you want: what do you do on a winter day?",
+      ],
+      models: [
+        "In the morning she drinks hot chocolate and ice skates.",
+        "In the afternoon she sings carols and goes shopping.",
+        "In the evening she makes a snowman and watches a film.",
+        "In the evening I watch a film.",
+      ],
+      hideModels: true,
+      note: "Один учень і вчитель.",
+    },
+    {
+      type: "custom",
       id: "l66-night",
-      kicker: "2 · New Year",
+      kicker: "3 · New Year",
       title: "Tap the picture",
       description:
         "On Christmas we drink mulled wine. On New Year's Eve we drink champagne. Countdown: 10, 9, 8…",
@@ -118,7 +265,7 @@ export const lesson66: Lesson = {
     {
       type: "custom",
       id: "l66-plans",
-      kicker: "2 · Wishes and plans",
+      kicker: "3 · Wishes and plans",
       title: "Tap the picture",
       description: "Make a wish at midnight. A goal is a plan for next year.",
       componentKey: "image-vocab-flip",
@@ -127,7 +274,7 @@ export const lesson66: Lesson = {
     {
       type: "multipleChoiceGroup",
       id: "l66-check",
-      kicker: "2 · Check",
+      kicker: "3 · Check",
       title: "Choose",
       description: "Швидка перевірка.",
       choiceMode: "ab",
@@ -141,7 +288,7 @@ export const lesson66: Lesson = {
     {
       type: "text",
       id: "l66-models",
-      kicker: "3 · Plans",
+      kicker: "4 · Plans",
       title: "Three models",
       description: "Зазвичай · план на це свято · бажання на наступний рік.",
       body: "I usually… · I'm going to… / I want to… · Next year, I want to…",
@@ -157,7 +304,7 @@ export const lesson66: Lesson = {
     {
       type: "wordOrder",
       id: "l66-order",
-      kicker: "3",
+      kicker: "4",
       title: "Build the models",
       description: "Склади речення в правильному порядку.",
       items: modelSentences.map((item) => ({
@@ -169,7 +316,7 @@ export const lesson66: Lesson = {
     {
       type: "fillBlank",
       id: "l66-gaps",
-      kicker: "3",
+      kicker: "4",
       title: "Complete the models",
       description: "Одне слово в пропуск.",
       chips: [...grammarChips],
@@ -183,7 +330,7 @@ export const lesson66: Lesson = {
     {
       type: "speakingPrompt",
       id: "l66-compare",
-      kicker: "4 · Christmas vs New Year",
+      kicker: "5 · Christmas vs New Year",
       title: "Christmas and New Year",
       description: "Порівняй два свята як тему: дати, стіл, північ.",
       prompts: [
@@ -204,7 +351,7 @@ export const lesson66: Lesson = {
     {
       type: "speakingPrompt",
       id: "l66-eve",
-      kicker: "4 · 31 December",
+      kicker: "5 · 31 December",
       title: "This year",
       description: "Плани на 31 грудня. Можна сказати, що вечір буде звичайний.",
       prompts: [
@@ -225,7 +372,7 @@ export const lesson66: Lesson = {
     {
       type: "speakingPrompt",
       id: "l66-goals",
-      kicker: "4 · Next year",
+      kicker: "5 · Next year",
       title: "Three goals",
       description:
         "Три конкретні речі: Next year, I want to…. До кожної вчитель ставить одне уточнення.",
@@ -245,7 +392,7 @@ export const lesson66: Lesson = {
     {
       type: "text",
       id: "l66-read",
-      kicker: "5 · Read",
+      kicker: "6 · Read",
       title: "A call at midnight",
       description: "Прочитай діалог уголос з учителем. Дзвінок о 23:55 або о 00:05.",
       body: "A1. Північ, побажання і плани на наступний рік.",
@@ -254,7 +401,7 @@ export const lesson66: Lesson = {
     {
       type: "multipleChoiceGroup",
       id: "l66-quiz",
-      kicker: "5",
+      kicker: "6",
       title: "Check the call",
       description: "Обери відповідь по тексту.",
       choiceMode: "ab",
@@ -268,7 +415,7 @@ export const lesson66: Lesson = {
     {
       type: "speakingPrompt",
       id: "l66-role",
-      kicker: "5 · Role-play",
+      kicker: "6 · Role-play",
       title: "Call your teacher",
       description: "Звичайний дзвінок учителю. Діалог вище — модель.",
       prompts: [
@@ -288,7 +435,7 @@ export const lesson66: Lesson = {
     {
       type: "speakingPrompt",
       id: "l66-wrap",
-      kicker: "6 · Wrap-up",
+      kicker: "7 · Wrap-up",
       title: "Three words and one plan",
       description: "Назви три слова про Новий рік і одне речення.",
       prompts: [
@@ -305,7 +452,7 @@ export const lesson66: Lesson = {
     {
       type: "custom",
       id: "l66-write",
-      kicker: "6 · My New Year plans",
+      kicker: "7 · My New Year plans",
       title: "Write five or six sentences",
       description: "Короткий текст або голосове. Можна вдома.",
       componentKey: "write-lists",

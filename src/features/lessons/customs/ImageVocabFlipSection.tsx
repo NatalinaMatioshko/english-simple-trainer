@@ -10,6 +10,8 @@ type Card = {
   alt: string;
   /** English word shown on the back */
   back: string;
+  /** Ukrainian translation shown under the card */
+  uk?: string;
   /** Spoken on reveal (defaults to back) */
   speak?: string;
 };
@@ -65,13 +67,13 @@ export function ImageVocabFlipSection({ section }: { section: CustomSection }) {
             <button
               key={`${c.src}-${c.back}`}
               type="button"
-              className={`l22-vocab-card l22-vocab-card--photo${isFlipped ? " l22-vocab-card--flipped" : ""}`}
+              className={`l22-vocab-card l22-vocab-card--photo${c.uk ? " l22-vocab-card--with-uk" : ""}${isFlipped ? " l22-vocab-card--flipped" : ""}`}
               onClick={() => toggle(idx)}
               aria-pressed={isFlipped}
               aria-label={
                 isFlipped
-                  ? `${backLabel}: ${c.back}. Press to hide.`
-                  : `Picture: ${c.alt}. Press to reveal.`
+                  ? `${backLabel}: ${c.back}${c.uk ? `. ${c.uk}` : ""}. Press to hide.`
+                  : `Picture: ${c.alt}${c.uk ? `. ${c.uk}` : ""}. Press to reveal.`
               }
             >
               <div className="l22-vocab-inner" aria-hidden="true">
@@ -84,6 +86,7 @@ export function ImageVocabFlipSection({ section }: { section: CustomSection }) {
                   <strong>{c.back}</strong>
                 </div>
               </div>
+              {c.uk ? <span className="l22-vocab-uk">{c.uk}</span> : null}
             </button>
           );
         })}
