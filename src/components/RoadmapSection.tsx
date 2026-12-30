@@ -90,16 +90,15 @@ const completedPath: StageSummary[] = [
     summary:
       "Family photos and object pronouns, hobbies with like + -ing, gym with Present Simple and can/can’t, then study habits with why / because and Let's / Shall we. Lesson 64 repeats that material from the flashcards through the weekend plan.",
   },
-];
-
-const nextLessonsSummary: StageSummary[] = [
   {
     range: "Lessons 65–67",
     title: "Christmas, New Year, and goals",
     summary:
-      "Lesson 65 is Cozy Christmas. Lesson 66 compares Christmas and New Year and practises plans with going to and want to. Lesson 67 is Goals: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
+      "Lesson 65 is Cozy Christmas. Lesson 66 compares Christmas and New Year and practises plans with going to and want to. Lesson 67 is the current Goals lesson: I'd like to / I'd love to, and collocations such as start a business and change jobs.",
   },
 ];
+
+const nextLessonsSummary: StageSummary[] = [];
 
 const roadmapLessons: Lesson[] = [
   {
@@ -901,7 +900,7 @@ const roadmapLessons: Lesson[] = [
     listening: "Audio 9.14–9.18 · Esma and Pierre · Olivia and Dylan",
     review: "Study habits (L63)",
     category: "general",
-    status: "current",
+    status: "completed",
     route: "/lessons/64",
   },
   {
@@ -913,7 +912,7 @@ const roadmapLessons: Lesson[] = [
     listening: "Read a short A1 dialogue with your teacher",
     review: "Study habits · again (L64)",
     category: "general",
-    status: "next",
+    status: "completed",
     route: "/lessons/65",
   },
   {
@@ -925,19 +924,19 @@ const roadmapLessons: Lesson[] = [
     listening: "Read a short A1 dialogue with your teacher",
     review: "Cozy Christmas (L65)",
     category: "general",
-    status: "next",
+    status: "completed",
     route: "/lessons/66",
   },
   {
     id: 67,
     title: "Goals",
-    grammar: "would like / love to",
-    vocabulary: "collocations: start a business, change jobs, make friends",
-    speaking: "Ask your teacher about dreams and wishes",
+    grammar: "I'm going to · I want to · would like / love to",
+    vocabulary: "New Year's Eve · collocations: start a business, change jobs",
+    speaking: "Close lesson 66, then ask your teacher about wishes",
     listening: "Audio 10.1–10.5 · ten goals · two interviews",
-    review: "Christmas and New Year plans (L66)",
+    review: "Christmas cards · I'm going to with am (L66)",
     category: "general",
-    status: "next",
+    status: "current",
     route: "/lessons/67",
   },
 ];
@@ -1173,13 +1172,21 @@ export default function RoadmapSection() {
                 <p className="roadmap-mini-label">Next lessons</p>
                 <h3>Where the course goes next</h3>
                 <div className="overview-list">
-                  {nextLessonsSummary.map((item) => (
-                    <div key={item.range} className="overview-item">
-                      <span className="overview-range">{item.range}</span>
-                      <h4>{item.title}</h4>
-                      <p>{item.summary}</p>
+                  {nextLessonsSummary.length > 0 ? (
+                    nextLessonsSummary.map((item) => (
+                      <div key={item.range} className="overview-item">
+                        <span className="overview-range">{item.range}</span>
+                        <h4>{item.title}</h4>
+                        <p>{item.summary}</p>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="overview-item">
+                      <span className="overview-range">After lesson 67</span>
+                      <h4>Next lesson</h4>
+                      <p>The next lesson is not on the roadmap yet.</p>
                     </div>
-                  ))}
+                  )}
                 </div>
               </article>
             </div>
@@ -1192,7 +1199,7 @@ export default function RoadmapSection() {
               <p>
                 Interactive lessons are live through Goals (Lesson 67).
                 Lessons 65 and 66 are Christmas and New Year. Lesson 67 is
-                Goals: I'd like to / I'd love to.
+                the current Goals lesson: I'd like to / I'd love to.
               </p>
             </div>
 

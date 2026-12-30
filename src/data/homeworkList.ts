@@ -1,4 +1,5 @@
 export const homeworkCovers: Record<string, string> = {
+  "66": "/images/lesson66/fireworks.jpg",
   "64": "/images/lesson64/photo-a.png",
   "63": "/images/lesson63/picture-a.png",
   "61": "/images/lesson60/hobby-b.png",
@@ -55,6 +56,19 @@ export function homeworkHref(
 }
 
 export const homeworkByLesson = [
+  {
+    id: "66",
+    title: "Christmas and New Year plans",
+    href: "/hw-66",
+    tasks: [
+      { type: "text", text: "Flashcards: lights, ornament, snowflake, gingerbread, mulled wine, sleigh, cozy" },
+      { type: "text", text: "Flashcards: New Year's Eve, midnight, fireworks, party, goal, celebrate" },
+      { type: "text", text: "Gaps: am / to / are in I'm going to and I want to (with Check)" },
+      { type: "text", text: "Choose: New Year's Eve date, I like celebrating, I'm going to stay at home" },
+      { type: "text", text: "UA → EN: I'm going to stay at home. I want to learn English." },
+      { type: "text", text: "Write one sentence: Next year, I want to…" },
+    ],
+  },
   {
     id: "64",
     title: "Check and reflect",

@@ -1,5 +1,61 @@
 /** Lesson 67 · Roadmap A1 Unit 10A Goals. One student + one teacher. */
 
+/** Close lesson 66 before would like. */
+export const revisionGaps = [
+  {
+    id: "r1",
+    before: "I",
+    after: "going to stay at home.",
+    answers: ["am", "'m"],
+  },
+  {
+    id: "r2",
+    before: "I am going",
+    after: "cook salad.",
+    answers: ["to"],
+  },
+  {
+    id: "r3",
+    before: "I want",
+    after: "learn English.",
+    answers: ["to"],
+  },
+  {
+    id: "r4",
+    before: "Are you going",
+    after: "stay at home?",
+    answers: ["to"],
+  },
+  {
+    id: "r5",
+    before: "There",
+    after: "gifts under the Christmas tree.",
+    answers: ["are"],
+  },
+] as const;
+
+export const revisionDateChoices = [
+  {
+    id: "d1",
+    prompt: "When is New Year's Eve?",
+    options: ["December 31st.", "January 1st."],
+    answer: "December 31st.",
+  },
+  {
+    id: "d2",
+    prompt: "When is New Year's Day?",
+    options: ["January 1st.", "December 31st."],
+    answer: "January 1st.",
+  },
+  {
+    id: "d3",
+    prompt: "Which sentence is correct?",
+    options: ["I like celebrate.", "I like celebrating."],
+    answer: "I like celebrating.",
+  },
+] as const;
+
+
 export const AUDIO67 = (track: number) =>
   `${import.meta.env.BASE_URL}sounds/Unit_10/RM_A1_SB_U10_R${track}.mp3`;
 
@@ -72,6 +128,106 @@ export const speakerOptions = [
   "6 Maria",
   "9 Stella",
 ] as const;
+
+export type GoalsReadingPart =
+  | { text: string }
+  | { n: number; verb: string; answers: string[] };
+
+/** 2b · the book text, with the numbered collocation gaps. */
+export const goalsReading: Array<{ name: string; parts: GoalsReadingPart[] }> = [
+  {
+    name: "Natalie",
+    parts: [
+      { text: "I'd like to " },
+      { n: 1, verb: "start", answers: ["a business", "business"] },
+      {
+        text: ". I like making clothes and I'd love to open a shop and sell them to people.",
+      },
+    ],
+  },
+  {
+    name: "Andy",
+    parts: [
+      { text: "I love reading, so I'd like to " },
+      { n: 2, verb: "join", answers: ["a club", "club"] },
+      {
+        text: " and talk to people about books. My friends don't like reading!",
+      },
+    ],
+  },
+  {
+    name: "Matthew",
+    parts: [
+      { text: "I moved to a new city last month, so I'd like to " },
+      { n: 3, verb: "make some", answers: ["new friends", "friends"] },
+      { text: ". I love talking to friends!" },
+    ],
+  },
+  {
+    name: "Lars",
+    parts: [
+      { text: "I'd love to " },
+      { n: 4, verb: "change", answers: ["jobs"] },
+      {
+        text: ". My job is very difficult, and my manager is never happy. I don't like working there.",
+      },
+    ],
+  },
+  {
+    name: "Denise",
+    parts: [
+      {
+        text: "My office is far from our flat. I leave home at 7 in the morning and arrive home at 9 in the evening. I'd like to ",
+      },
+      { n: 5, verb: "spend more time with", answers: ["my family", "family"] },
+      {
+        text: ", because I never see them from Monday to Friday!",
+      },
+    ],
+  },
+  {
+    name: "Maria",
+    parts: [
+      { text: "I always eat unhealthy food and I never exercise. I'd like to " },
+      { n: 6, verb: "try a new", answers: ["sport"] },
+      { text: " and get healthy." },
+    ],
+  },
+  {
+    name: "Brad",
+    parts: [
+      { text: "We'd love to " },
+      { n: 7, verb: "have", answers: ["children"] },
+      { text: ", but our flat is very small, so we're going to buy a house." },
+    ],
+  },
+  {
+    name: "Justine",
+    parts: [
+      { text: "Our new flat is very small, so we need to " },
+      { n: 8, verb: "sell", answers: ["some things", "things"] },
+      { text: ". Maybe our old books?" },
+    ],
+  },
+  {
+    name: "Stella",
+    parts: [
+      { text: "I hate living in the city. I'd love to " },
+      { n: 9, verb: "build", answers: ["a house", "house"] },
+      { text: " near a lake and walk in the mountains every day!" },
+    ],
+  },
+  {
+    name: "Hilal",
+    parts: [
+      {
+        text: "I live in a small village and I hate it. There isn't a cinema and there are no restaurants. I'd love to ",
+      },
+      { n: 10, verb: "move to", answers: ["a big city", "the city", "big city"] },
+      { text: "." },
+    ],
+  },
+];
 
 /** 2b · the words after the highlighted verb. */
 export const goalGaps = [

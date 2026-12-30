@@ -556,12 +556,13 @@ export const lessonRegistry: LessonRegistryEntry[] = [
     order: 66,
     status: "published",
     estimatedMinutes: 55,
-    hasHomework: false,
+    hasHomework: true,
     topic: "going to · want to · New Year plans",
     description:
       "Порівняти Різдво і Новий рік, розповісти про 31 грудня і три прості цілі на наступний рік.",
     route: "/lessons/66",
     legacyRoute: "/lesson-66",
+    homeworkPath: "/hw-66",
     load: async () => {
       const mod = await import("./lessons/lesson-66/lesson");
       return mod.lesson66;
@@ -577,9 +578,9 @@ export const lessonRegistry: LessonRegistryEntry[] = [
     status: "published",
     estimatedMinutes: 70,
     hasHomework: false,
-    topic: "would like / love to · collocations",
+    topic: "I'm going to · would like / love to · collocations",
     description:
-      "Мрії і бажання: I'd like to / I'd love to, словосполучення start a business, change jobs, і розмова з учителем.",
+      "Спочатку закрити урок 66: I'm going to з am. Потім мрії: I'd like to / I'd love to і розмова з учителем.",
     route: "/lessons/67",
     legacyRoute: "/lesson-67",
     load: async () => {

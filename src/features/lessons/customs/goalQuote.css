@@ -1,0 +1,88 @@
+.l67-goal-quote {
+  position: relative;
+  width: min(100%, 20rem);
+  margin: 0.15rem 0 0;
+  min-height: 16.5rem;
+  padding: 1.15rem 1.2rem 1rem;
+  border-radius: var(--radius-lg);
+  color: #f9f8f5;
+  background: var(--color-primary);
+}
+
+.l67-goal-quote blockquote {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 16.5rem;
+  margin: 0;
+  padding: 3.4rem 3.1rem 3.2rem 3.3rem;
+  font-family: "Arial Black", Arial, "Segoe UI", sans-serif;
+  font-size: clamp(1.35rem, 4.6vw, 1.85rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.l67-goal-quote blockquote span {
+  display: block;
+}
+
+.l67-goal-quote-mark {
+  position: absolute;
+  z-index: 1;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  line-height: 0.7;
+  color: #f9f8f5;
+}
+
+.l67-goal-quote-mark--open {
+  top: 0.7rem;
+  left: 0.85rem;
+}
+
+.l67-goal-quote-mark--close {
+  right: 0.85rem;
+  bottom: 0.85rem;
+}
+
+.l67-goal-quote-frame {
+  position: absolute;
+  border: 0.42rem solid #f9f8f5;
+  pointer-events: none;
+}
+
+.l67-goal-quote-frame--tl {
+  top: 2.35rem;
+  right: 1.35rem;
+  width: 50%;
+  height: 42%;
+  border-bottom: 0;
+  border-left: 0;
+  border-top-right-radius: 1.8rem;
+}
+
+.l67-goal-quote-frame--br {
+  left: 1.2rem;
+  bottom: 2.15rem;
+  width: 56%;
+  height: 50%;
+  border-top: 0;
+  border-right: 0;
+  border-bottom-left-radius: 1.8rem;
+}
+
+@media (max-width: 520px) {
+  .l67-goal-quote,
+  .l67-goal-quote blockquote {
+    min-height: 14.5rem;
+  }
+
+  .l67-goal-quote-frame {
+    border-width: 0.34rem;
+  }
+}
