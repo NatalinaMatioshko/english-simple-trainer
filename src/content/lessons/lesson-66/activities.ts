@@ -145,6 +145,19 @@ export const christmasFlashcards = [
   { front: "щасливих свят", back: "Happy Holidays" },
 ] as const;
 
+/** All Christmas flashcards from the word list and the three picture sets. */
+export const christmasFlashcardDeck = [
+  ...christmasFlashcards.map((card) => ({
+    front: card.front,
+    alt: card.front,
+    back: card.back,
+    speak: card.back,
+  })),
+  ...amberlyFlashcards.map(flashCard),
+  ...cartoonFlashcards.map(flashCard),
+  ...pinkFlashcards.map(flashCard),
+];
+
 export const nightCards = [
   { file: "eve.jpg", alt: "A calendar that says 31 December", back: "New Year's Eve" },
   { file: "clock.jpg", alt: "A woman holding a clock", back: "midnight" },

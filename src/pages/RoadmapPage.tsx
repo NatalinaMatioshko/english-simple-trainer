@@ -51,8 +51,7 @@ export default function RoadmapPage() {
             />
           </h1>
           <p className="page-subtitle">
-            A simple learning hub. Live lessons now go through Goals
-            (Lesson 67). Lessons 65 and 66 are Christmas and New Year.
+            A simple learning hub.
           </p>
         </div>
         <FaceButton />

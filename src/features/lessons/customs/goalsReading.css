@@ -1,0 +1,60 @@
+.l67-goals-steps {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.l67-goals-steps strong {
+  margin-right: 0.25rem;
+}
+
+.l67-goals-box {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+}
+
+.l67-goals-box h3 {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.l67-goals-text {
+  padding: 0.85rem 1rem 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.l67-goals-text p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.l67-goals-gap {
+  white-space: nowrap;
+}
+
+.l67-goals-gap mark {
+  padding: 0.05rem 0.2rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  color: inherit;
+}
+
+.l67-goals-gap .lw-gap-input {
+  width: 8.5rem;
+  max-width: 42vw;
+  margin-left: 0.15rem;
+  vertical-align: baseline;
+}
+
+@media (max-width: 520px) {
+  .l67-goals-gap {
+    white-space: normal;
+  }
+}

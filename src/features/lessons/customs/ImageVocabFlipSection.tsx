@@ -4,10 +4,12 @@ import { speakEnglish } from "../../../utils/speech";
 import "../../../styles/lesson22.css";
 
 type Card = {
-  /** Image URL (usually under public/) */
-  src: string;
+  /** Image URL (usually under public/). Omit for a text-front card. */
+  src?: string;
+  /** Ukrainian or other prompt shown when there is no picture */
+  front?: string;
   /** Accessible description of the picture */
-  alt: string;
+  alt?: string;
   /** English word shown on the back */
   back: string;
   /** Ukrainian translation shown under the card */
@@ -19,13 +21,15 @@ type Card = {
 type Props = {
   cards?: Card[];
   backLabel?: string;
+  frontLabel?: string;
 };
 
-/** Picture → English flip cards (reusable image vocab warm-up). */
+/** Picture or text → English flip cards (reusable vocab warm-up). */
 export function ImageVocabFlipSection({ section }: { section: CustomSection }) {
   const props = (section.props ?? {}) as Props;
   const cards = props.cards ?? [];
   const backLabel = props.backLabel ?? "English";
+  const frontLabel = props.frontLabel ?? "Українською";
   const [flipped, setFlipped] = useState<number[]>([]);
   const [announce, setAnnounce] = useState("");
 
@@ -63,22 +67,32 @@ export function ImageVocabFlipSection({ section }: { section: CustomSection }) {
       <div className="l22-vocab-grid">
         {cards.map((c, idx) => {
           const isFlipped = flipped.includes(idx);
+          const hasPicture = Boolean(c.src);
           return (
             <button
-              key={`${c.src}-${c.back}`}
+              key={`${c.src ?? c.front ?? "card"}-${c.back}-${idx}`}
               type="button"
-              className={`l22-vocab-card l22-vocab-card--photo${c.uk ? " l22-vocab-card--with-uk" : ""}${isFlipped ? " l22-vocab-card--flipped" : ""}`}
+              className={`l22-vocab-card${hasPicture ? " l22-vocab-card--photo" : ""}${c.uk ? " l22-vocab-card--with-uk" : ""}${isFlipped ? " l22-vocab-card--flipped" : ""}`}
               onClick={() => toggle(idx)}
               aria-pressed={isFlipped}
               aria-label={
                 isFlipped
                   ? `${backLabel}: ${c.back}${c.uk ? `. ${c.uk}` : ""}. Press to hide.`
-                  : `Picture: ${c.alt}${c.uk ? `. ${c.uk}` : ""}. Press to reveal.`
+                  : hasPicture
+                    ? `Picture: ${c.alt ?? c.back}${c.uk ? `. ${c.uk}` : ""}. Press to reveal.`
+                    : `${frontLabel}: ${c.front ?? c.alt ?? ""}. Press to reveal.`
               }
             >
               <div className="l22-vocab-inner" aria-hidden="true">
                 <div className="l22-vocab-face l22-vocab-front">
-                  <img src={c.src} alt="" loading="lazy" />
+                  {hasPicture ? (
+                    <img src={c.src} alt="" loading="lazy" />
+                  ) : (
+                    <>
+                      <span className="l22-vocab-label">{frontLabel}</span>
+                      <strong>{c.front ?? c.alt}</strong>
+                    </>
+                  )}
                   <span className="l22-vocab-hint">tap → English</span>
                 </div>
                 <div className="l22-vocab-face l22-vocab-back">

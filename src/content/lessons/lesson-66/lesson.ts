@@ -1,21 +1,18 @@
 import type { Lesson } from "../../../types/lesson";
 import {
-  amberlyFlashcards,
-  cartoonFlashcards,
-  christmasFlashcards,
+  christmasFlashcardDeck,
   christmasPosters,
   dialogueLines,
   dialogueQuestions,
-  flashCard,
   grammarChips,
   grammarGaps,
   modelSentences,
   nightCards,
   photoCard,
-  pinkFlashcards,
   planCards,
   vocabCheck,
 } from "./activities";
+import { lesson66Homework } from "./homework";
 
 /** Lesson 66 · Christmas and New Year plans. Speaking first. */
 export const lesson66: Lesson = {
@@ -27,7 +24,7 @@ export const lesson66: Lesson = {
   order: 66,
   status: "published",
   estimatedMinutes: 55,
-  hasHomework: false,
+  hasHomework: true,
   topic: "going to · want to · New Year plans",
   description:
     "Порівняти Різдво і Новий рік як тему, сказати плани на 31 грудня і три прості цілі на наступний рік.",
@@ -39,14 +36,13 @@ export const lesson66: Lesson = {
   navLinks: [
     { label: "← Back to lessons", path: "/lessons" },
     { label: "← Lesson 65", path: "/lessons/65", ghost: true },
+    { label: "HW66 →", path: "/hw-66", ghost: true },
     { label: "Lesson 67 →", path: "/lessons/67", ghost: true },
   ],
+  homework: lesson66Homework,
   flow: [
     { href: "#l66-intro", label: "Goal" },
     { href: "#l66-cards", label: "1 Cards" },
-    { href: "#l66-photos", label: "1 Photos" },
-    { href: "#l66-cartoon", label: "1 Pictures" },
-    { href: "#l66-pink", label: "1 More" },
     { href: "#l66-posters", label: "1 Posters" },
     { href: "#l66-warm", label: "1 Revision" },
     { href: "#l66-video", label: "2 Video" },
@@ -67,6 +63,7 @@ export const lesson66: Lesson = {
     { href: "#l66-role", label: "6 Call" },
     { href: "#l66-wrap", label: "7 Wrap-up" },
     { href: "#l66-write", label: "7 Write" },
+    { href: "#l66-hw", label: "HW66" },
   ],
   sections: [
     {
@@ -85,45 +82,11 @@ export const lesson66: Lesson = {
       type: "custom",
       id: "l66-cards",
       kicker: "1 · Revision",
-      title: "Christmas words",
-      description: "Слова з минулого уроку. Спочатку українською, потім переверни і скажи англійською.",
-      componentKey: "vocab-flip",
-      props: {
-        frontLabel: "Українською",
-        backLabel: "English",
-        cards: christmasFlashcards.map((card) => ({
-          front: card.front,
-          back: card.back,
-          speak: card.back,
-        })),
-      },
-    },
-    {
-      type: "custom",
-      id: "l66-photos",
-      kicker: "1 · Revision",
-      title: "Christmas photos",
-      description: "Спочатку фото. Натисни і скажи слово англійською. Під карткою — українською.",
+      title: "Christmas cards",
+      description:
+        "Усі різдвяні картки. Спочатку картинка або українською. Натисни і скажи англійською.",
       componentKey: "image-vocab-flip",
-      props: { cards: amberlyFlashcards.map(flashCard) },
-    },
-    {
-      type: "custom",
-      id: "l66-cartoon",
-      kicker: "1 · Revision",
-      title: "Christmas pictures",
-      description: "Спочатку картинка. Натисни і скажи слово англійською. Під карткою — українською.",
-      componentKey: "image-vocab-flip",
-      props: { cards: cartoonFlashcards.map(flashCard) },
-    },
-    {
-      type: "custom",
-      id: "l66-pink",
-      kicker: "1 · Revision",
-      title: "More Christmas pictures",
-      description: "Ще картинки. Натисни і скажи слово англійською. Під карткою — українською.",
-      componentKey: "image-vocab-flip",
-      props: { cards: pinkFlashcards.map(flashCard) },
+      props: { cards: christmasFlashcardDeck },
     },
     {
       type: "custom",
@@ -450,11 +413,27 @@ export const lesson66: Lesson = {
       note: "Один учень і вчитель.",
     },
     {
+      type: "text",
+      id: "l66-hw",
+      title: "HW66",
+      body: "Вдома: картки, I'm going to з am, I want to, і одне речення.",
+      bullets: [
+        "Картки: lights, ornament, snowflake, gingerbread, mulled wine, sleigh, cozy.",
+        "New Year's Eve is on 31 December.",
+        "I'm going to stay at home. I want to learn English.",
+        "Одне речення: Next year, I want to…",
+      ],
+      links: [
+        { href: "/hw-66", label: "HW66 →" },
+        { href: "/lessons/67", label: "Lesson 67 →" },
+      ],
+    },
+    {
       type: "custom",
       id: "l66-write",
       kicker: "7 · My New Year plans",
       title: "Write five or six sentences",
-      description: "Короткий текст або голосове. Можна вдома.",
+      description: "Короткий текст або голосове. Можна вдома. Або HW66: картки, I'm going to і одне речення.",
       componentKey: "write-lists",
       props: {
         lists: [

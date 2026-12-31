@@ -180,6 +180,14 @@ export const customSectionLoaders: Record<
     import("./customs/UsefulPhrasesSection").then((m) => ({
       default: m.UsefulPhrasesSection,
     })),
+  "goal-quote": () =>
+    import("./customs/GoalQuoteSection").then((m) => ({
+      default: m.GoalQuoteSection,
+    })),
+  "goals-reading": () =>
+    import("./customs/GoalsReadingSection").then((m) => ({
+      default: m.GoalsReadingSection,
+    })),
 };
 
 /** Stable React.lazy components — created once at module load, not during render. */
